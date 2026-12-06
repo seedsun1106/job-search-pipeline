@@ -1,0 +1,223 @@
+{
+  "version": "v2.1",
+  "date": "2026-12-06",
+  "note": "能力标签体系 v2 单一数据源。页面与 Prompt 附录均由此生成，改标签只改本文件后重跑生成脚本。v2.1：通用树新增「编程语言」组，具体语言独立成叶，「编程开发」降级为未指明语言时的泛化兜底。",
+  "maxTagsPerItem": 3,
+  "trees": [
+    {
+      "id": "general",
+      "name": "通用能力",
+      "desc": "跨领域可迁移",
+      "groups": [
+        {
+          "id": "soft",
+          "name": "软素质",
+          "leaves": [
+            {"name": "沟通表达", "keywords": "沟通、表达、文字功底、文案、写作、演讲、presentation"},
+            {"name": "逻辑思维", "keywords": "逻辑、结构化、问题分析、分析能力、复杂业务拆解"},
+            {"name": "学习能力", "keywords": "学习能力、快速学习、上手能力、快速理解、持续成长"},
+            {"name": "责任心", "keywords": "责任、认真负责、细心、靠谱、踏实"},
+            {"name": "团队协作", "keywords": "团队、协作、跨部门、跨团队、配合"},
+            {"name": "主动性·自驱", "keywords": "主动、自驱、内驱、主人翁、ownership、突破"},
+            {"name": "抗压能力", "keywords": "抗压、压力、高强度、挑战"}
+          ]
+        },
+        {
+          "id": "hardskill",
+          "name": "通用硬技能",
+          "leaves": [
+            {"name": "Excel·Office", "keywords": "excel、office、办公软件、ppt、powerpoint、word、数据透视"},
+            {"name": "SQL·数据库", "keywords": "sql、数据库、mysql、hive、postgres"},
+            {"name": "编程开发", "keywords": "编程、开发、编码、写代码、基础算法、编码习惯、通用开发能力（未指明具体语言时使用；点名语言请打「编程语言」组的叶子）"},
+            {"name": "英语", "keywords": "英语、cet-4/6、英文、english"},
+            {"name": "文档·方案输出", "keywords": "文档、prd、方案、报告、材料、排版、资料整理"},
+            {"name": "Figma·原型", "keywords": "figma、axure、墨刀、原型、prototype、xmind、visio"}
+          ]
+        },
+        {
+          "id": "languages",
+          "name": "编程语言",
+          "leaves": [
+            {"name": "Python", "keywords": "python"},
+            {"name": "Java", "keywords": "java、jvm、spring、springboot"},
+            {"name": "Go", "keywords": "go、golang、go语言"},
+            {"name": "TypeScript·JS", "keywords": "typescript、javascript、node、vue、react、前端开发"},
+            {"name": "C/C++", "keywords": "c++、cpp、c语言、c/c++"},
+            {"name": "C#", "keywords": "c#、csharp、.net"},
+            {"name": "PHP", "keywords": "php"},
+            {"name": "Rust", "keywords": "rust"},
+            {"name": "Swift/Kotlin", "keywords": "swift、kotlin、ios开发、android原生开发"}
+          ]
+        },
+        {
+          "id": "method",
+          "name": "通用方法",
+          "leaves": [
+            {"name": "产品思维", "keywords": "产品思维、产品sense、产品感、用户视角"},
+            {"name": "需求分析", "keywords": "需求、业务流程拆解、需求描述、方案设计"},
+            {"name": "用户研究", "keywords": "用户研究、用户访谈、用户反馈、用户调研、调研"},
+            {"name": "项目管理", "keywords": "项目推进、推进项目、跟进、闭环、落地、排期"},
+            {"name": "数据分析", "keywords": "数据分析、数据敏感、数据思维、指标体系"},
+            {"name": "测试·验收", "keywords": "测试、test、验收、回归、质量"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "domain",
+      "name": "领域专属",
+      "desc": "绑定业务场景",
+      "groups": [
+        {
+          "id": "aipm-scene",
+          "name": "AI产品岗 · 需求与场景",
+          "leaves": [
+            {"name": "AI需求分析", "keywords": "ai需求、模型需求、需求拆解成模型可落地的功能"},
+            {"name": "AI场景定义", "keywords": "ai场景、场景挖掘、场景定义、场景边界"},
+            {"name": "AI产品规划与路线图", "keywords": "ai产品规划、roadmap、版本规划"}
+          ]
+        },
+        {
+          "id": "aipm-eval",
+          "name": "AI产品岗 · 评测与数据",
+          "leaves": [
+            {"name": "AI评测设计", "keywords": "评测集、评测方案、评测指标、模型评测、benchmark"},
+            {"name": "数据标注与治理", "keywords": "数据标注、标注规范、语料、数据清洗、数据治理"},
+            {"name": "A/B实验与效果评估", "keywords": "a/b、abtest、ab test、实验设计、效果评估"}
+          ]
+        },
+        {
+          "id": "aipm-tech",
+          "name": "AI产品岗 · 技术理解",
+          "leaves": [
+            {"name": "大模型原理与能力边界", "keywords": "大模型原理、能力边界、token、上下文窗口、幻觉"},
+            {"name": "RAG与知识库", "keywords": "rag、检索增强、知识库问答、向量"},
+            {"name": "AI工作流与Agent编排", "keywords": "agent编排、工作流设计、智能体设计、多步任务"},
+            {"name": "微调与RLHF", "keywords": "微调、sft、rlhf、偏好对齐、dpo、grpo"},
+            {"name": "多模态", "keywords": "多模态、文生图、文生视频、语音合成、tss、asr"}
+          ]
+        },
+        {
+          "id": "aipm-deliver",
+          "name": "AI产品岗 · 交付与合规",
+          "leaves": [
+            {"name": "AI项目交付", "keywords": "ai项目落地、算法对接、按期交付、推进上线"},
+            {"name": "AI产品运营与迭代", "keywords": "模型效果运营、线上效果、迭代节奏、badcase"},
+            {"name": "AI合规与内容安全", "keywords": "内容安全、合规、隐私、审核、风控红线"}
+          ]
+        },
+        {
+          "id": "agent-base",
+          "name": "Agent开发岗 · 开发基础",
+          "leaves": [
+            {"name": "Git与协作", "keywords": "git、版本管理、分支、代码评审、ci"},
+            {"name": "API调用与集成", "keywords": "api调用、接口对接、集成、sdk、webhook"},
+            {"name": "数据库与向量库", "keywords": "mysql、redis、chroma、milvus、pgvector、向量数据库"},
+            {"name": "爬虫与数据采集", "keywords": "爬虫、抓取、采集、反爬、scrapy"}
+          ],
+          "refs": ["Python", "TypeScript·JS", "Java", "Go"]
+        },
+        {
+          "id": "agent-framework",
+          "name": "Agent开发岗 · 框架与编排",
+          "leaves": [
+            {"name": "Agent框架", "keywords": "langchain、langgraph、autogen、crewai、llamaindex"},
+            {"name": "多Agent协作", "keywords": "多agent、多智能体、agent协作、角色分工"},
+            {"name": "工具调用·MCP", "keywords": "function calling、工具调用、mcp、plugin、tool use"},
+            {"name": "低代码编排", "keywords": "dify、coze、扣子、n8n、工作流平台、低代码"}
+          ]
+        },
+        {
+          "id": "agent-rag",
+          "name": "Agent开发岗 · RAG与知识库",
+          "leaves": [
+            {"name": "Embedding与向量检索", "keywords": "embedding、向量化、召回、重排、rerank、检索调优"},
+            {"name": "知识库搭建", "keywords": "知识库搭建、文档切分、入库、知识库工程"}
+          ]
+        },
+        {
+          "id": "agent-prompt",
+          "name": "Agent开发岗 · Prompt工程",
+          "leaves": [
+            {"name": "提示词设计", "keywords": "prompt、提示词、system prompt、角色设定"},
+            {"name": "结构化输出与Few-shot", "keywords": "结构化输出、json输出、few-shot、思维链、cot"}
+          ]
+        },
+        {
+          "id": "agent-ops",
+          "name": "Agent开发岗 · 评测监控与运维",
+          "leaves": [
+            {"name": "评测集构建与回归", "keywords": "评测集构建、回归测试、版本对比、badcase回归"},
+            {"name": "LLM观测", "keywords": "langsmith、langfuse、链路追踪、观测、trace"},
+            {"name": "部署运维", "keywords": "docker、kubernetes、k8s、云服务、ci/cd、部署上线"}
+          ]
+        },
+        {
+          "id": "industry",
+          "name": "行业经验",
+          "leaves": [
+            {"name": "医疗健康", "keywords": "医疗、健康、医学、营养、临床、药、健康科普"},
+            {"name": "金融·风控", "keywords": "金融、银行、保险、风控、反欺诈、信用评分、风险定价"},
+            {"name": "教育", "keywords": "教育、教学、课程、教研、培训"},
+            {"name": "电商·零售·消费", "keywords": "电商、零售、消费、品牌、商家、店铺"},
+            {"name": "HR·招聘", "keywords": "hr、人力资源、招聘、简历筛选、面试、人才"},
+            {"name": "出海·跨文化", "keywords": "海外、出海、本地化、跨文化、国际化"},
+            {"name": "ERP·PLM·供应链", "keywords": "erp、plm、进销存、供应链、物料、bom"},
+            {"name": "硬件·嵌入式", "keywords": "硬件、嵌入式、单片机、电路、焊接、传感器"}
+          ]
+        },
+        {
+          "id": "content",
+          "name": "内容与设计",
+          "leaves": [
+            {"name": "内容运营", "keywords": "内容运营、新媒体、短视频、剧本、网文、内容创作、自媒体"},
+            {"name": "视频剪辑", "keywords": "剪辑、剪映、premiere、pr、after effects、ae、视频制作"},
+            {"name": "视觉·设计", "keywords": "视觉、ui设计、平面设计、交互设计、设计规范"}
+          ]
+        },
+        {
+          "id": "fallback",
+          "name": "兜底槽",
+          "leaves": [
+            {"name": "通用·其他", "keywords": "（判断为可迁移能力，但现有通用叶子都贴不上时使用，必须在理由中写出想打的标签）"},
+            {"name": "领域·其他", "keywords": "（判断为绑定业务场景，但现有领域叶子都贴不上时使用，必须在理由中写出想打的标签）"}
+          ]
+        }
+      ]
+    }
+  ],
+  "aliases": {
+    "主动性-自驱": "主动性·自驱",
+    "SQL-数据库": "SQL·数据库",
+    "Excel-Office": "Excel·Office",
+    "Figma-Axure-原型": "Figma·原型",
+    "文档-方案输出": "文档·方案输出",
+    "测试-验收": "测试·验收",
+    "HR-招聘": "HR·招聘",
+    "ERP-PLM-供应链": "ERP·PLM·供应链",
+    "金融-风控": "金融·风控",
+    "电商-零售-消费": "电商·零售·消费",
+    "出海-跨文化": "出海·跨文化",
+    "硬件-嵌入式": "硬件·嵌入式",
+    "大模型-AI应用": "大模型原理与能力边界",
+    "RAG-知识库": "RAG与知识库",
+    "AI工作流-自动化": "低代码编排",
+    "DPO-强化学习": "微调与RLHF",
+    "Figma-原型": "Figma·原型",
+    "SQL-数据库 ": "SQL·数据库",
+    "JavaScript": "TypeScript·JS",
+    "JS": "TypeScript·JS",
+    "TypeScript": "TypeScript·JS",
+    "Java": "Java",
+    "Golang": "Go",
+    "GOlang": "Go",
+    "golang": "Go",
+    "Go语言": "Go",
+    "C++": "C/C++",
+    "CPP": "C/C++",
+    "C Sharp": "C#",
+    "CSharp": "C#",
+    "Swift": "Swift/Kotlin",
+    "Kotlin": "Swift/Kotlin"
+  }
+}

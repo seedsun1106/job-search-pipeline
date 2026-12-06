@@ -10,6 +10,8 @@
      capCand()      返回 [{aid,n,jobs,fams}]
      capMineRows()  返回 [{aid,lv,ev,f,...}]，只列已收录的项
      capEval(aid,txt) 返回 {score,lv,hits,gaps}
+     schedSet(j,ts,txt,ty) 收岗位对象，返回排上的那条；schedOf(jid)/schedDueN() 收 id
+     schedTick(quiet) 只把 wait 推成 due，绝不写已发
 */
 (function(){
 var V=window.__V6,U=V.U,S=V.S;
@@ -196,6 +198,94 @@ safe("T12",function(){
   R("follow");
   var de=document.documentElement;
   log(de.scrollWidth<=de.clientWidth+1,"T12 1440 无横向溢出",de.scrollWidth+"/"+de.clientWidth);
+});
+
+/* ---------- T14 定时：排上就进队列 ---------- */
+var sJid=null;
+safe("T14",function(){
+  R("follow");
+  var jid=U.fSel,j=V.byId[jid];
+  sJid=jid;
+  if(!j||!V.fuOn(j)){log(false,"T14 当前没有打开的台","");return}
+  S.draft[jid]={text:"您好，补一个链接：上次提到的那个项目复盘我整理好了。",ty:"detail",at:"",edited:true,vers:[]};
+  V.save();
+  V.schedSet(j,Date.now()+60*60000,S.draft[jid].text,"detail");
+  V.render();
+  var sc=V.schedOf(jid);
+  log(!!sc&&sc.st==="wait","T14 定时写进状态",sc?sc.at+" · "+sc.st:"没写进去");
+  log(!!q(".schbar"),"T14b 左列出现定时队列条",q(".schbar")?q(".schbar").textContent.replace(/\s+/g," ").trim():"无");
+  var fs=q(".fitem[data-fsel='"+jid+"'] .fsch");
+  log(!!fs&&/排了/.test(fs.textContent),"T14c 行内显示排的时间",fs?fs.textContent.trim():"无");
+  log(!/⏰ 到点了/.test(q(".schbar").textContent),"T14d 没到点不喊该发","");
+});
+
+/* ---------- T15 到点：只提醒，不伪造已发 ---------- */
+safe("T15",function(){
+  var jid=sJid,j=V.byId[jid];
+  var m0=V.msgOf(jid).length;
+  S.sched[jid].ts=Date.now()+60000;S.sched[jid].st="wait";
+  V.schedTick(true);
+  log(V.schedOf(jid).st==="wait","T15 没到点不推 due",V.schedOf(jid).st);
+  S.sched[jid].ts=Date.now()-60000;
+  var fresh=V.schedTick(true);
+  log(fresh.length===1&&V.schedOf(jid).st==="due","T15b 到点推成 due","推出 "+fresh.length+" 条");
+  log(V.msgOf(jid).length===m0,"T15c 到点不自动记已发",m0+" → "+V.msgOf(jid).length);
+  log(V.schedDueN()>=1,"T15d 待发数算得出来",V.schedDueN()+" 条");
+});
+
+/* ---------- T16 队列里点「已发」→ 结清 ---------- */
+safe("T16",function(){
+  var jid=sJid,m0=V.msgOf(jid).length;
+  V.openSchQ();
+  var b=q("#modal [data-act='schDone'][data-fujob='"+jid+"']");
+  log(!!b,"T16 队列里有这条的「已发」",b?"在":"没有");
+  if(!b)return;
+  b.click();
+  log(!V.schedOf(jid),"T16b 点已发后定时结清","已删");
+  log(V.msgOf(jid).length===m0+1,"T16c 记了一条我方消息",m0+" → "+V.msgOf(jid).length);
+});
+
+/* ---------- T17 取消 / 改时间 / 关台连定时一起取消 ---------- */
+safe("T17",function(){
+  var jid=sJid,j=V.byId[jid];
+  V.schedSet(j,Date.now()+60*60000,S.draft[jid].text,"detail");
+  V.openSchQ();
+  var d1=q("#modal [data-act='schDel'][data-fujob='"+jid+"']");
+  log(!!d1,"T17 队列里能取消定时",d1?"在":"没有");
+  if(d1)d1.click();
+  log(!V.schedOf(jid),"T17b 取消后状态清掉","已删");
+
+  V.schedSet(j,Date.now()+60*60000,S.draft[jid].text,"detail");
+  V.render();
+  var b2=q(".fu-wrap [data-act='schOpen']");
+  log(!!b2&&/⏰/.test(b2.textContent),"T17c 编辑台按钮显示已排时间",b2?b2.textContent.trim():"无");
+  q(".fitem[data-fsel='"+jid+"'] [data-act='fuOff']").click();
+  log(!V.schedOf(jid),"T17d 关台时定时一起取消","已删");
+});
+
+/* ---------- T18 到点在侧栏就叫你 ---------- */
+safe("T18",function(){
+  var jid=sJid,j=V.byId[jid];
+  V.fuRestore(j);U.fSel=jid;
+  var t=String(((S.draft||{})[jid]||{}).text||"补一句：这个岗还在招吗？");
+  V.schedSet(j,Date.now()-5*60000,t,"detail");
+  V.render();
+  var ni=q(".nitem[data-go='follow']");
+  log(/该发/.test(ni.textContent),"T18 侧栏消息记录标「N 该发」",ni.textContent.replace(/\s+/g," ").trim());
+  log(/到点了/.test(q(".schbar").textContent),"T18b 队列条变红喊去发",q(".schbar").textContent.replace(/\s+/g," ").trim());
+});
+
+/* ---------- T19 到点不打断正在打的字 ---------- */
+safe("T19",function(){
+  var jid=sJid;
+  U.fSel=jid;V.render();
+  var ta=q("#fuTxt");
+  if(!ta){log(false,"T19 找不到编辑框","");return}
+  ta.focus();
+  S.sched[jid].ts=Date.now()-1000;S.sched[jid].st="wait";
+  V.schedTick(true);
+  log(q("#fuTxt")===ta&&document.activeElement===ta,"T19 打字时到点不重渲染打断","节点"+(q("#fuTxt")===ta?"没换":"被换"));
+  S.sched={};V.save();V.render();
 });
 
 /* ---------- T13 运行期报错 ---------- */

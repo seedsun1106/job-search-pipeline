@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>投递流水线 · 原型 v18</title>
+<title>投递流水线 · 原型 v20</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -305,6 +305,15 @@ pre.tree{margin:8px 0 0;padding:10px 12px;background:#fbfcfd;border:1px solid va
 .flisth{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:6px;padding:8px 12px;background:#fff;border-bottom:1px solid var(--line);font-size:11px;color:var(--sub2)}
 .flisth b{font-size:11.5px;color:var(--ink)}
 .flisth.sub{position:static;background:#fbfcfd}
+.schbar{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#f7f9ff;border-bottom:1px solid var(--line);font-size:11px;color:var(--sub);cursor:pointer}
+.schbar b{font-size:11.5px;color:var(--acc)}
+.schbar.due{background:var(--red-bg);border-bottom-color:#f1d5d0}
+.schbar.due b{color:var(--red)}
+.fsch{font-size:10px;margin-top:3px;line-height:1.5;color:var(--acc)}
+.fsch.due{color:var(--red);font-weight:600}
+.fitem.due{background:#fdf7f5}
+.fitem.due.on{background:#fbeee9}
+.btn-red{border-color:#e8b4a8;color:var(--red);background:var(--red-bg)}
 .fitem.off{cursor:default;background:#fbfbfc}
 .fitem.off:hover{background:#fbfbfc}
 .fchat{display:flex;flex-direction:column;min-width:0;overflow-y:auto}
@@ -440,7 +449,7 @@ pre.tree{margin:8px 0 0;padding:10px 12px;background:#fbfcfd;border:1px solid va
 <aside>
   <div class="brand">
     <h1>投递流水线</h1>
-    <p>原型 v18 · 演示数据</p>
+    <p>原型 v20 · 演示数据</p>
   </div>
   <nav id="nav"></nav>
   <div class="asfoot">
@@ -501,6 +510,7 @@ if(!S.draft)S.draft={};                  /* 消息草稿：job_id → {text,ty,a
 if(!S.fu)S.fu={};                        /* 编辑台开关：job_id → {st:"on"/"off", src:"auto"/"manual", at, offAt} */
 if(!S.fuSent)S.fuSent={};                /* 标记已发：job_id → {at,n}，只记你打的勾 */
 if(!S.fuPin)S.fuPin={};                  /* 消息记录置顶：job_id → {at} */
+if(!S.sched)S.sched={};                  /* 定时提醒：job_id → {ts,at,txt,ty,st:"wait"/"due",made} */
 if(!S.capFact)S.capFact={};              /* 事实收录：aid → {at,src,jobs,n,note} */
 if(!S.capEv)S.capEv={};                  /* 能力证据：aid → {at,score,lv,txt,hits,gaps} */
 if(!S.capEvH)S.capEvH={};                /* 证据历史：aid → [旧记录]，最多留 3 份 */
@@ -611,7 +621,7 @@ function stampStr(){
  return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes());
 }
 function envMeta(schema,extra){
- var m={schema:schema,app:"投递流水线 · 原型 v18",exported_at:new Date().toISOString(),
+ var m={schema:schema,app:"投递流水线 · 原型 v20",exported_at:new Date().toISOString(),
   data_schema:(D.meta||{}).schema||"",ua:navigator.userAgent,viewport:innerWidth+"x"+innerHeight,tolerance:tolOf()};
  if(extra)Object.keys(extra).forEach(function(k){m[k]=extra[k]});
  return m;
@@ -639,7 +649,7 @@ function plainSet(g){
  var L=errOf(g);
  var x=[];
  x.push(g==="sys"?"【缺陷单】":"【需求池】");
- x.push("时间："+new Date().toLocaleString("zh-CN")+"　原型 v18　浏览器："+navigator.userAgent.split(") ")[0]+")");
+ x.push("时间："+new Date().toLocaleString("zh-CN")+"　原型 v20　浏览器："+navigator.userAgent.split(") ")[0]+")");
  x.push("共 "+L.length+" 条");
  x.push("");
  var i=0;
@@ -702,7 +712,7 @@ function errPlain(){
  var L=errLive();
  var x=[];
  x.push("【投递流水线 · 错误集】");
- x.push("时间："+new Date().toLocaleString("zh-CN")+"　原型 v18");
+ x.push("时间："+new Date().toLocaleString("zh-CN")+"　原型 v20");
  x.push("浏览器："+navigator.userAgent.split(") ")[0]+")");
  x.push("共 "+L.length+" 条：JD 事实 "+errOf("jd").length+" · 系统与数据 "+errOf("sys").length+" · 口径与需求 "+errOf("spec").length);
  x.push("");
@@ -1212,7 +1222,7 @@ var NAV=[
  {k:"hold",ic:"3",t:"待定池",sec:"",n:function(){return "<span class='n'>"+holdList().length+"</span>"}},
  {k:"review",ic:"4",t:"审核台",sec:"",n:function(){return "<span class='n'>"+confList().length+"</span>"}},
  {k:"progress",ic:"5",t:"有推进",sec:"跟进",n:function(){return "<span class='n'>"+progressList().length+"</span>"}},
- {k:"follow",ic:"6",t:"消息记录",sec:"",n:function(){return ""}},
+ {k:"follow",ic:"6",t:"消息记录",sec:"",n:function(){var d=schDueN();return d?("<span class='n warn'>"+d+" 该发</span>"):""}},
  {k:"retro",ic:"7",t:"复盘",sec:"沉淀",n:function(){return ""}},
  {k:"ability",ic:"8",t:"我的能力",sec:"",n:function(){var n2=capMineRows().filter(function(r){return r.lv==="none"}).length;return n2?("<span class='n warn'>"+n2+" 待补</span>"):""}},
  {k:"rules",ic:"9",t:"规则与偏好",sec:"",n:function(){return ""}},
@@ -2212,6 +2222,15 @@ function fuInsPick(sel){
  if(!e){toast("这条证据不在了，关掉重开一下");return}
  fuInsert(document.getElementById("fuTxt"),fuEvLine(e));
 }
+function copyText(t,note){
+ var ta=document.createElement("textarea");
+ ta.value=String(t||"");
+ ta.style.cssText="position:fixed;left:-9999px;top:-9999px;opacity:0";
+ document.body.appendChild(ta);ta.focus();ta.select();
+ try{document.execCommand("copy");toast(note||"已复制")}
+ catch(e){toast("复制失败，手动全选复制")}
+ document.body.removeChild(ta);
+}
 function fuCopyFrom(el,note){
  if(!el){toast("没找到编辑框");return}
  el.select();
@@ -2238,6 +2257,8 @@ function fuClose(j){
  if(!S.fu)S.fu={};
  var e=S.fu[j.id]||{};
  S.fu[j.id]={st:"off",src:e.src||(fuHasThem(j)?"auto":"manual"),at:e.at||nowStr(),offAt:nowStr()};
+ /* 台关了就没人接这条定时了，一起取消（话术草稿不动） */
+ if(S.sched&&S.sched[j.id])delete S.sched[j.id];
  save();
 }
 function fuRestore(j){
@@ -2248,8 +2269,74 @@ function fuRestore(j){
 }
 /* 复制走完就断了，系统不知道到底发没发。你自己回来打个勾，才记一条「我」的消息。
    记完要重算这条岗：消息指纹变了，结论可能跟着变，变了就留一条历史。 */
-function fuMarkSent(j){
- var d=draftOf(j),txt=String(d.text||"").trim();
+/* ================= 定时提醒（到点不代发） =================
+   产品底线：系统没有 Boss 的发送权限。所以「到点」只做三件事：
+   ① 把你叫回来 ② 把这条摆到列表最前 ③ 一键复制话术。
+   发不发、发什么，仍然是你自己粘进去点发送。任何「到点自动记已发」都是伪造。 */
+var SCH_PRESETS=[["18","今天 18:00"],["21","今晚 21:00"],["09","明早 09:00"],["14","明天 14:00"]];
+function schPresetTs(hh){
+ var d=new Date(),h=+hh,mins=d.getHours()*60+d.getMinutes();
+ if(h*60<=mins+2)d.setDate(d.getDate()+1);
+ d.setHours(h,0,0,0);return d.getTime();
+}
+function schFmt(ts){var d=new Date(ts);return two2(d.getMonth()+1)+"-"+two2(d.getDate())+" "+two2(d.getHours())+":"+two2(d.getMinutes())}
+function schHM(ts){var d=new Date(ts);return two2(d.getHours())+":"+two2(d.getMinutes())}
+function schIn(ts,now){
+ var ms=ts-(now||Date.now());
+ if(ms<0){var m=Math.floor(-ms/60000);return m<1?"刚过点":"已过 "+m+" 分钟"}
+ var m2=Math.floor(ms/60000);
+ if(m2<1)return "不到 1 分钟";
+ if(m2<60)return "还有 "+m2+" 分钟";
+ var hh=Math.floor(m2/60),mm=m2%60;
+ if(hh<24)return "还有 "+hh+" 小时"+(mm?" "+mm+" 分":"");
+ return "还有 "+Math.floor(hh/24)+" 天";
+}
+function schOf(jid){return (S.sched||{})[jid]||null}
+/* 只列台还开着的：台关掉时定时会一起取消，这儿再兜一层 */
+function schList(){
+ var arr=[];
+ Object.keys(S.sched||{}).forEach(function(k){
+  var j=byId[k];if(!j||!fuOn(j))return;
+  arr.push({jid:k,j:j,s:S.sched[k]});
+ });
+ arr.sort(function(a,b){
+  var da=a.s.st==="due",db=b.s.st==="due";
+  if(da!==db)return da?-1:1;
+  return a.s.ts-b.s.ts;
+ });
+ return arr;
+}
+function schDueN(){return schList().filter(function(x){return x.s.st==="due"}).length}
+function schSet(j,ts,txt,ty){
+ if(!S.sched)S.sched={};
+ S.sched[j.id]={ts:ts,at:schFmt(ts),txt:String(txt||"").trim(),ty:ty||"",st:(ts<=Date.now()?"due":"wait"),made:nowStr()};
+ save();return S.sched[j.id];
+}
+function schDrop(jid){if(S.sched&&S.sched[jid]){delete S.sched[jid];save();return true}return false}
+function schTxtDiff(j,s){
+ var t=String((draftOf(j)||{}).text||"").trim();
+ return !!s.txt&&t!==s.txt;
+}
+/* 到点检测：只把 wait 推成 due，不碰消息、不碰阶段、不写已发 */
+function schedTick(quiet){
+ if(!S.sched)return [];
+ var now=Date.now(),fresh=[];
+ Object.keys(S.sched).forEach(function(k){
+  var x=S.sched[k];
+  if(x.st==="wait"&&x.ts<=now){x.st="due";x.dueAt=now;fresh.push(k)}
+ });
+ if(!fresh.length)return [];
+ save();
+ var ae=document.activeElement;
+ var typing=ae&&(ae.tagName==="TEXTAREA"||ae.tagName==="INPUT");
+ var maskOn=!!(document.getElementById("mask")&&document.getElementById("mask").classList.contains("on"));
+ if(!typing&&!maskOn&&U.view==="follow")render();
+ else renderNav();
+ if(!quiet)toast("⏰ "+fresh.length+" 条定时到点了。系统发不出去，得你粘进去点发送");
+ return fresh;
+}
+function fuMarkSent(j,txtOverride){
+ var d=draftOf(j),txt=String(txtOverride!==undefined?txtOverride:(d.text||"")).trim();
  if(!txt)return "正文是空的，先写点东西";
  if((S.fuSent||{})[j.id]&&S.fuSent[j.id].t===txt)return "这条已经标记过了。正文没改就别重复记，消息会重复";
  var at=nowStr();
@@ -2266,6 +2353,66 @@ function fuMarkSent(j){
  S.inf[j.id]=rec;
  if(S.draft&&S.draft[j.id])S.draft[j.id].sentAt=at;
  save();return "";
+}
+function openSch(jid){
+ var j=byId[jid];if(!j)return;
+ U.schFor=j.id;
+ var d=draftOf(j),txt=String(d.text||"").trim(),cur=schOf(j.id);
+ var h="<div class='mh'><h3>定时提醒发这条</h3><p>"+E(j.co)+" · "+E(j.title)+"</p></div>";
+ h+="<div class='mb'>";
+ if(!txt){
+  h+="<div class='note' style='background:var(--red-bg);border-color:#f3d9d2;color:#8a3b2c'>正文还是空的。先把要说的话写好，再来排时间——定时定的就是这段话。</div>";
+  h+="</div><div class='mf'><button class='btn sm' data-act='schCancel'>知道了</button></div>";
+  $("#modal").innerHTML=h;$("#modal").classList.remove("wide");$("#mask").classList.add("on");
+  return;
+ }
+ h+="<div class='note'>到点它把你叫回来，并把这条摆到列表最前。<b>发送仍然是你自己做</b>——系统没有 Boss 的发送权限，替不了你点发送。</div>";
+ h+="<div style='font-size:10.5px;color:var(--sub2);letter-spacing:.4px;margin:12px 0 6px'>话术快照 · 按现在这版定住</div>";
+ h+="<div style='font-size:11.5px;line-height:1.85;background:var(--bg);border:1px solid var(--line2);border-radius:8px;padding:9px 11px;max-height:132px;overflow-y:auto;white-space:pre-wrap'>"+E(txt)+"</div>";
+ h+="<div style='font-size:10.5px;color:var(--sub2);letter-spacing:.4px;margin:14px 0 6px'>什么时候提醒你</div>";
+ h+="<div style='display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px'>";
+ SCH_PRESETS.forEach(function(pp){
+  var ts0=schPresetTs(pp[0]);
+  h+="<button class='btn sm' data-act='schPick' data-schh='"+pp[0]+"' title='"+E(schFmt(ts0))+"'>"+pp[1]+"</button>";
+ });
+ h+="</div>";
+ h+="<div style='display:flex;gap:8px;align-items:center;flex-wrap:wrap'><span style='font-size:11px;color:var(--sub)'>或自己填</span>";
+ h+="<input id='schCus' type='datetime-local' class='tinp' style='width:200px'><button class='btn sm' data-act='schPickCus'>用这个时间</button></div>";
+ h+="<div class='note' style='margin-top:11px'>到点时你不在电脑前也没事：下次打开页面会立刻告诉你过点了，不会悄悄跳过。</div>";
+ if(cur)h+="<div style='font-size:10.5px;color:var(--amber);margin-top:8px'>这条岗已经排了 "+E(cur.at)+"（"+schIn(cur.ts)+"），再排会覆盖它。</div>";
+ h+="</div>";
+ h+="<div class='mf'>"+(cur?"<button class='btn sm' data-act='schDel' data-fujob='"+j.id+"'>取消这条定时</button>":"")+"<span style='flex:1'></span><button class='btn sm' data-act='schCancel'>取消</button></div>";
+ $("#modal").innerHTML=h;$("#modal").classList.remove("wide");$("#mask").classList.add("on");
+}
+function openSchQ(){
+ var arr=schList(),dn=arr.filter(function(x){return x.s.st==="due"}).length;
+ var h="<div class='mh'><h3>定时队列 <span style='font-weight:400;font-size:12px;color:var(--sub)'>"+arr.length+" 条</span></h3><p>"+
+  (dn?("<b style='color:var(--red)'>"+dn+" 条到点了</b>，剩下 "+(arr.length-dn)+" 条等着。"):"都还没到点。")+
+  "到点只是提醒你，发送仍是你自己粘进去点——这条产品不做代发。</p></div>";
+ h+="<div class='mb'>";
+ if(!arr.length)h+="<div class='empty' style='padding:26px 0'>队列是空的。在编辑台点「⏰ 定时」就能排一条。</div>";
+ arr.forEach(function(x){
+  var sc=x.s,j=x.j,due=sc.st==="due",mis=schTxtDiff(j,sc);
+  h+="<div style='border:1px solid "+(due?"#e8b4a8":"var(--line)")+";background:"+(due?"#fdf7f5":"#fff")+";border-radius:9px;padding:10px 12px;margin-bottom:8px'>";
+  h+="<div style='display:flex;align-items:baseline;gap:8px;flex-wrap:wrap'>";
+  h+="<b style='font-size:12.5px'>"+(E(j.co)||"公司名缺")+"</b><span style='font-size:11.5px;color:var(--sub)'>"+E(j.title)+"</span>";
+  h+="<span style='flex:1'></span>";
+  h+="<span style='font-size:11px;font-weight:600;color:"+(due?"var(--red)":"var(--acc)")+"'>"+(due?"⏰ ":"")+E(schFmt(sc.ts))+"</span>";
+  h+="<span style='font-size:10.5px;color:"+(due?"var(--red)":"var(--sub2)")+"'>"+schIn(sc.ts)+"</span>";
+  h+="</div>";
+  h+="<div style='font-size:11px;color:var(--sub);line-height:1.75;margin-top:5px'>"+E((sc.txt||"").slice(0,90))+((sc.txt||"").length>90?"…":"")+"</div>";
+  if(mis)h+="<div style='font-size:10.5px;color:var(--amber);margin-top:4px'>草稿后来改过。这条定时发的是上面那版，不是现在的草稿。</div>";
+  h+="<div style='display:flex;gap:6px;margin-top:8px;flex-wrap:wrap'>";
+  h+="<button class='btn sm"+(due?" pri":"")+"' data-act='schCopy' data-fujob='"+j.id+"'>复制这条话术</button>";
+  h+="<button class='btn sm' data-act='schDone' data-fujob='"+j.id+"'>已发</button>";
+  if(mis)h+="<button class='btn sm' data-act='schSync' data-fujob='"+j.id+"'>换成现在的草稿</button>";
+  h+="<button class='btn sm' data-act='schAgain' data-fujob='"+j.id+"'>改时间</button>";
+  h+="<button class='btn sm' data-act='schDel' data-fujob='"+j.id+"'>取消定时</button>";
+  h+="</div></div>";
+ });
+ h+="</div>";
+ h+="<div class='mf'><span style='flex:1'></span><button class='btn sm' data-act='schCancel'>关闭</button></div>";
+ $("#modal").innerHTML=h;$("#modal").classList.add("wide");$("#mask").classList.add("on");
 }
 function openFuPick(){
  var cand=sentList();
@@ -2320,11 +2467,16 @@ function followHtml(j,ms){
  h+="<span style='flex:1;min-width:6px'></span>";
  h+="<select class='tinp' data-fujob='"+j.id+"' onchange='fuInsPick(this)' style='width:138px;font-size:10.5px;padding:4px 6px;flex-shrink:0'>"+fuEvOpts()+"</select>";
  if(mode!=="follow")h+="<button class='btn sm' style='flex-shrink:0' data-act='fuReset' title='把正文换回这种类型的模板'>套回模板</button>";
- h+="<button class='btn sm' style='flex-shrink:0' data-act='fuCopy' title='复制正文到剪贴板，然后你自己去 Boss 粘贴发送'>复制话术</button>";
- h+="<button class='btn sm pri' style='flex-shrink:0' data-act='fuCopyOpen' title='复制正文，并在新标签打开岗位详情'>复制并打开</button>";
- h+="<button class='btn sm' style='flex-shrink:0' data-act='fuSent' data-fujob='"+j.id+"' title='发完回来打这个勾，系统记一条你发的消息'>标记已发</button>";
+ h+="<span style='display:flex;gap:6px;flex-shrink:0'>";
+ h+="<button class='btn sm' data-act='fuCopy' title='复制正文到剪贴板，然后你自己去 Boss 粘贴发送'>复制话术</button>";
+ h+="<button class='btn sm pri' data-act='fuCopyOpen' title='复制正文，并在新标签打开岗位详情'>复制并打开</button>";
+ var scNow=schOf(j.id);
+ h+="<button class='btn sm' style='flex-shrink:0"+(scNow&&scNow.st==="due"?" btn-red":"")+"' data-act='schOpen' data-fujob='"+j.id+"' title='定个时间，到点提醒你来发；系统替不了你发送'>"+(scNow?(scNow.st==="due"?"⏰ 该发了":"⏰ "+schHM(scNow.ts)):"⏰ 定时")+"</button>";
+ h+="<button class='btn sm' data-act='fuSent' data-fujob='"+j.id+"' title='发完回来打这个勾，系统记一条你发的消息'>标记已发</button>";
+ h+="</span>";
  h+="</div>";
  h+="<div id='fuWarn' style='font-size:10.5px;margin-top:6px;line-height:1.7;color:"+(w.lv==="amber"?"var(--amber)":"var(--sub2)")+"'>"+w.t+"</div>";
+ if(scNow)h+="<div id='fuSched' style='font-size:10.5px;color:"+(scNow.st==="due"?"var(--red)":"var(--acc)")+";margin-top:5px;line-height:1.7'>"+(scNow.st==="due"?"⏰ 到点了（"+E(schFmt(scNow.ts))+"）。复制话术去发，发完回来打「标记已发」；不想发就取消这条定时。":"⏰ 已排 "+E(schFmt(scNow.ts))+" · "+schIn(scNow.ts)+"。到点只是提醒你，发送还是你自己来。")+"</div>";
  if(sent)h+="<div style='font-size:10px;color:var(--green);margin-top:5px'>已标记发送 "+E(sent.at)+" · 第 "+(sent.n||1)+" 条。阶段不会因为我方发言就前进，得等他回。</div>";
  h+="</div>";
  return h;
@@ -2368,6 +2520,9 @@ function vFollow(){
   else if(S.fu&&S.fu[j.id]&&S.fu[j.id].st==="off")off.push(j);
  });
  on.sort(function(a,b){
+  var xa=(schOf(a.id)||{}),xb=(schOf(b.id)||{});
+  var da=xa.st==="due",db=xb.st==="due";
+  if(da!==db)return da?-1:1;
   var pa=(S.fuPin||{})[a.id],pb=(S.fuPin||{})[b.id];
   if(pa&&!pb)return -1;
   if(!pa&&pb)return 1;
@@ -2379,17 +2534,30 @@ function vFollow(){
  });
  if(!(U.fSel&&on.some(function(j){return j.id===U.fSel})))U.fSel=on.length?on[0].id:null;
  var h="<div class='fw'><div class='flist'>";
+ var schA=schList(),schDue=schA.filter(function(x){return x.s.st==="due"}).length;
+ if(schA.length){
+  var nx=schA.filter(function(x){return x.s.st==="wait"})[0];
+  h+="<div class='schbar"+(schDue?" due":"")+"' data-act='schQ' title='点开看整个定时队列'>";
+  h+="<b>"+(schDue?"⏰ "+schDue+" 条到点了":"⏰ 定时队列")+"</b>";
+  if(!schDue)h+="<span>"+schA.length+"</span>";
+  h+="<span style='flex:1'></span>";
+  h+="<span style='font-size:10px'>"+(schDue?"去发":(nx?"最近 "+schHM(nx.s.ts)+" · "+schIn(nx.s.ts):"都到点了"))+"</span>";
+  h+="</div>";
+ }
  h+="<div class='flisth'><b>开着的编辑台</b><span>"+on.length+"</span><span style='flex:1'></span><button class='btn sm' data-act='fuPick'>＋ 开一个</button></div>";
  if(!on.length)h+="<div style='padding:15px 14px;font-size:11.5px;color:var(--sub2);line-height:1.9'>没有开着的台。<br>回过话的岗自动开；想主动跟一句的岗，点右上「＋ 开一个」自己挑。</div>";
  on.forEach(function(j){
   var ms=msgOf(j.id),last=ms[ms.length-1];
   var dft=S.draft&&S.draft[j.id]&&S.draft[j.id].edited?S.draft[j.id]:null;
   var manual=!fuHasThem(j);
-  h+="<div class='fitem"+(U.fSel===j.id?" on":"")+"' data-fsel='"+j.id+"'>";
+  var scI=schOf(j.id);
+  h+="<div class='fitem"+(U.fSel===j.id?" on":"")+((scI&&scI.st==="due")?" due":"")+"' data-fsel='"+j.id+"'>";
   var pin=(S.fuPin||{})[j.id];
   h+="<div class='fc'>"+(E(j.co)||"公司名缺")+"</div>";
   h+="<div class='fp'>"+E(j.title)+"</div>";
   h+="<div class='fd'>"+(pin?"<b style='color:var(--acc)'>置顶</b> · ":"")+(last?E(last.at)+" · "+ms.length+" 条":"他没回过话")+(manual?" · <span style='color:var(--acc)'>手写</span>":"")+(dft?" · <b style='color:var(--acc)'>草稿 "+fuStat(dft.text).chars+" 字</b>":"")+"</div>";
+  var sc0=schOf(j.id);
+  if(sc0)h+="<div class='fsch"+(sc0.st==="due"?" due":"")+"'>"+(sc0.st==="due"?"⏰ 到点了 · 该发（"+schIn(sc0.ts)+"）":"⏰ 排了 "+E(schFmt(sc0.ts))+" · "+schIn(sc0.ts))+"</div>";
   h+="<div class='factabs'>";
   h+="<button class='facbtn"+(pin?" on":"")+"' data-act='fuPin' data-fujob='"+j.id+"' title='"+(pin?"取消置顶":"置顶到列表最前")+"'>"+(pin?"已置顶":"置顶")+"</button>";
   h+="<button class='facbtn' data-act='fuOff' data-fujob='"+j.id+"' title='跟不动了就关掉，草稿留着'>关掉</button>";
@@ -3786,7 +3954,7 @@ function bkExport(){
  var d=new Date(),pad=function(x){return ("0"+x).slice(-2)};
  var stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes());
  dlFile("投递流水线-备份-"+stamp+".json",JSON.stringify({
-  schema:"tl-backup/1",app:"投递流水线 · 原型 v18",exported_at:d.toISOString(),
+  schema:"tl-backup/1",app:"投递流水线 · 原型 v20",exported_at:d.toISOString(),
   state:S},null,2));
  toast("已导出全部状态（"+stateSize()+" KB）");
 }
@@ -3896,7 +4064,7 @@ function exportFacts(kind){
  var stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes());
  var cnt=function(k){return fl.filter(function(x){return x.kind===k}).length};
  if(kind==="json"){
-  var meta={schema:"jd-factlog/1",exported_at:d.toISOString(),app:"投递流水线 · 原型 v18",
+  var meta={schema:"jd-factlog/1",exported_at:d.toISOString(),app:"投递流水线 · 原型 v20",
    tolerance:tolOf(),tolerance_label:tolLabel(),
    wants:WANTS.map(function(w){return {id:w.id,text:w.t,hard:!!w.hard,why:w.why}}),
    counts:{total:fl.length,ability:cnt("ability"),want:cnt("want"),hard:cnt("hard"),def:cnt("def")}};
@@ -4545,8 +4713,9 @@ document.addEventListener("click",function(e){
  }
  if(a==="fuOff"){
   var jf=byId[d.fujob]||byId[U.fSel];if(!jf)return;
+  var hadSc=!!schOf(jf.id);
   fuClose(jf);render();
-  toast("已关掉「"+(jf.co||"这个岗")+"」的台。草稿留着，在左边「已关掉」里能恢复");
+  toast("已关掉「"+(jf.co||"这个岗")+"」的台。草稿留着，在左边「已关掉」里能恢复"+(hadSc?"（定时也一起取消了）":""));
   return;
  }
  if(a==="fuOffT"){U.fuOffOpen=!U.fuOffOpen;render();return}
@@ -4567,6 +4736,64 @@ document.addEventListener("click",function(e){
   var bad=fuMarkSent(js);
   if(bad){toast(bad);return}
   render();toast("记了一条你发的消息。阶段得等他回才动");
+  return;
+ }
+ if(a==="schOpen"){openSch(d.fujob||U.fSel);return}
+ if(a==="schQ"){openSchQ();return}
+ if(a==="schCancel"){closeModal();render();return}
+ if(a==="schPick"){
+  var jw=byId[U.schFor];if(!jw)return;
+  var had=!!schOf(jw.id),ts1=schPresetTs(d.schh);
+  schSet(jw,ts1,draftOf(jw).text,S.rtype[jw.id]||"");
+  closeModal();render();
+  toast((had?"时间改成 ":"排上了：")+schFmt(ts1)+(had?"":"。到点叫你，发送还是你自己来"));
+  return;
+ }
+ if(a==="schPickCus"){
+  var jw2=byId[U.schFor];if(!jw2)return;
+  var elc=document.getElementById("schCus");
+  if(!elc||!elc.value){toast("先选一个时间");return}
+  var ts2=new Date(String(elc.value).replace(" ","T")).getTime();
+  if(isNaN(ts2)){toast("这个时间看不懂，换一个");return}
+  if(ts2<=Date.now()){toast("这个时间已经过去了，选个将来的");return}
+  schSet(jw2,ts2,draftOf(jw2).text,S.rtype[jw2.id]||"");
+  closeModal();render();
+  toast("排上了："+schFmt(ts2)+"。到点叫你，发送还是你自己来");
+  return;
+ }
+ if(a==="schCopy"){
+  var jc=byId[d.fujob],sc1=schOf(d.fujob);
+  if(!jc||!sc1)return;
+  copyText(sc1.txt,"已复制这条定时的话术（"+E(schFmt(sc1.ts))+" 那版）。粘进 Boss 发完，回来点「已发」");
+  return;
+ }
+ if(a==="schDone"){
+  var jd=byId[d.fujob],sd=schOf(d.fujob);
+  if(!jd||!sd){toast("这条定时已经不在了");return}
+  var bad=fuMarkSent(jd,sd.txt);
+  if(bad){
+   if(/已经标记过了/.test(bad)){schDrop(jd.id);closeModal();render();toast("这条正文已经记过了，定时已结清")}
+   else toast(bad);
+   return;
+  }
+  schDrop(jd.id);closeModal();render();
+  toast("记了一条你发的消息，定时结清。阶段得等他回才动");
+  return;
+ }
+ if(a==="schSync"){
+  var js2=byId[d.fujob],ss2=schOf(d.fujob);
+  if(!js2||!ss2)return;
+  var t2=String((draftOf(js2)||{}).text||"").trim();
+  if(!t2){toast("现在的草稿是空的，没法换");return}
+  ss2.txt=t2;ss2.ty=S.rtype[js2.id]||"";
+  save();openSchQ();toast("定时内容换成现在这版草稿了");
+  return;
+ }
+ if(a==="schAgain"){openSch(d.fujob);return}
+ if(a==="schDel"){
+  if(!schOf(d.fujob)){toast("这条没有排定时");return}
+  schDrop(d.fujob);closeModal();render();
+  toast("定时取消了。话术草稿还在，想发随时发");
   return;
  }
  if(a==="sendBatch"){
@@ -4833,6 +5060,19 @@ infMigrate();save();
 if(qs.fuopen){var _fo=byId[qs.fuopen==="1"?"p0255":qs.fuopen];if(_fo){fuOpen(_fo,"manual");U.view="follow";U.fSel=_fo.id}}
 if(qs.fuoff){var _fk=byId[qs.fuoff==="1"?"p0251":qs.fuoff];if(_fk)fuClose(_fk)}
 if(qs.fupick){openFuPick()}
+if(qs.schdue||qs.schwait){
+ var _sd=byId[(qs.schdue||qs.schwait)==="1"?"p0255":(qs.schdue||qs.schwait)];
+ if(_sd){
+  fuOpen(_sd,"manual");
+  if(!S.draft)S.draft={};
+  if(!S.draft[_sd.id]||!String(S.draft[_sd.id].text||"").trim()){
+   var _ty0=S.rtype[_sd.id]||replyType(_sd);
+   S.draft[_sd.id]={text:followTpl(_sd,_ty0),ty:_ty0,at:nowStr(),edited:false,vers:[]};
+  }
+  schSet(_sd,qs.schdue?(Date.now()-9*60000):(Date.now()+95*60000),S.draft[_sd.id].text,"");
+  U.view="follow";U.fSel=_sd.id;save();
+ }
+}
 if(qs.fusent){var _fs=byId[qs.fusent==="1"?"p0255":qs.fusent];if(_fs){fuMarkSent(_fs)}}
 if(qs.base){baseFreeze()}
 if(qs.infd){S.infc.kw.R4="简历|附件|作品集";infBump();save();}
@@ -4862,10 +5102,12 @@ if(qs.tap){qs.tap.split("|").forEach(function(sel){var tl=document.querySelector
 /* 内联 oninput / onchange 里写的是这些函数名，但它们是 IIFE 里的局部函数，
    浏览器从 window 上找不到——打字进不了草稿、筛选框改完不生效。挂出去才跑得动。 */
 window.fuOnInput=fuOnInput;window.fuSaveNow=fuSaveNow;window.fuInsPick=fuInsPick;window.bfSet=bfSet;
-window.__V6={S:S,U:U,save:save,render:render,fuOn:fuOn,fuMode:fuMode,fuOpen:fuOpen,fuClose:fuClose,fuRestore:fuRestore,fuMarkSent:fuMarkSent,draftOf:draftOf,msgOf:msgOf,fuHasThem:fuHasThem,
+window.__V6={S:S,U:U,save:save,render:render,fuOn:fuOn,fuMode:fuMode,fuOpen:fuOpen,fuClose:fuClose,fuRestore:fuRestore,fuMarkSent:fuMarkSent,schedOf:schOf,schedSet:schSet,schedList:schList,schedDueN:schDueN,schedTick:schedTick,schIn:schIn,openSch:openSch,openSchQ:openSchQ,draftOf:draftOf,msgOf:msgOf,fuHasThem:fuHasThem,
  byId:byId,abMatch:abMatch,abOf:abOf,myLv:myLv,reqStat:reqStat,verdictNow:verdictNow,verdictCalc:verdictCalc,
  capStats:capStats,capCand:capCand,capFactAdd:capFactAdd,capFactN:capFactN,capPending:capPending,capRunScope:capRunScope,
  capRunNow:capRunNow,capRunApply:capRunApply,capEval:capEval,capMineRows:capMineRows,capEvLv:capEvLv};
+setTimeout(function(){schedTick(false)},700);
+setInterval(function(){schedTick(false)},20000);
 })();
 </script>
 </body>
