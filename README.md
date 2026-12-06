@@ -4,6 +4,8 @@
 >
 > 两条线：`prototype/` 是流程原型（v20，49 条冒烟断言）；`prompts/` 是同一批真实数据上的 **JD 要求项分类 Prompt 迭代**（3281 条要求项、340 条人工金标、12 个模型对比）。
 
+**在线体验（不用下载）**：https://seedsun1106.github.io/job-search-pipeline/
+
 ![原型截图](assets/原型截图.png)
 
 ## 为什么做这个
@@ -80,7 +82,9 @@ flowchart LR
 
 ## 快速体验
 
-单文件版已打包好，**双击即可打开**，无需后端与安装：
+**在线打开**：https://seedsun1106.github.io/job-search-pipeline/ （GitHub Pages，直接进原型）
+
+也可以下载单文件版，**双击即可打开**，无需后端与安装：
 
 ```
 prototype/投递流水线.html
