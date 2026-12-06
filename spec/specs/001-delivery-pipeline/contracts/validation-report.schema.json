@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/contracts/validation-report.schema.json",
+  "title": "Validation Report v1",
+  "type": "object",
+  "required": [
+    "task_id",
+    "schema_version",
+    "fatal",
+    "errors"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "task_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "fatal": {
+      "type": "boolean"
+    },
+    "errors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "path",
+          "message"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "path": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "item_id": {
+            "type": "string"
+          },
+          "keyword": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "repair_prompt": {
+      "type": "string"
+    }
+  }
+}

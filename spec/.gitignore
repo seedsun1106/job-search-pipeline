@@ -1,0 +1,25 @@
+# 真实个人数据与运行产物
+data/
+artifacts/
+backups/
+*.backup.json
+*.private.json
+
+# 凭据与环境
+.env
+.env.*
+*.key
+*.pem
+
+# 依赖与构建产物（实现阶段启用）
+node_modules/
+dist/
+build/
+coverage/
+.pnpm-store/
+
+# 编辑器与系统
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

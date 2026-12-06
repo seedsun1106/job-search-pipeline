@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/contracts/task-package.schema.json",
+  "title": "Agent Task Package v1",
+  "type": "object",
+  "required": [
+    "manifest",
+    "input",
+    "prompt",
+    "output_schema"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "manifest": {
+      "type": "object",
+      "required": [
+        "task_id",
+        "task_type",
+        "schema_version",
+        "prompt_version",
+        "app_version"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "task_id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "task_type": {
+          "enum": [
+            "screening",
+            "gap_research",
+            "script",
+            "resume_review",
+            "capability_review",
+            "retrospective"
+          ]
+        },
+        "schema_version": {
+          "const": "1.0.0"
+        },
+        "prompt_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "app_version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "contains_resume": {
+          "type": "boolean",
+          "default": false
+        },
+        "contains_messages": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "input": {
+      "type": "object"
+    },
+    "prompt": {
+      "type": "string",
+      "minLength": 1
+    },
+    "output_schema": {
+      "type": "object"
+    }
+  }
+}

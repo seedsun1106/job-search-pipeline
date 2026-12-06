@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/contracts/node-inference.schema.json",
+  "title": "Node Inference v1",
+  "type": "object",
+  "required": [
+    "inference_id",
+    "job_id",
+    "conversation_id",
+    "input_message_ids",
+    "message_content_set_hash",
+    "rule_version",
+    "config_snapshot",
+    "config_hash",
+    "node_id",
+    "matched_rules",
+    "inferred_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "inference_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "job_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "conversation_id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "input_message_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "format": "uuid"
+      }
+    },
+    "message_content_set_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "rule_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "config_snapshot": {
+      "type": "object"
+    },
+    "config_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "node_id": {
+      "enum": [
+        "greeting_sent",
+        "read",
+        "replied",
+        "resume_requested",
+        "interview_proposed",
+        "interviewed",
+        "result"
+      ]
+    },
+    "matched_rules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "inferred_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

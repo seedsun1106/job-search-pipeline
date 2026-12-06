@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/contracts/backup.schema.json",
+  "title": "Full Backup v1",
+  "type": "object",
+  "required": [
+    "backup_schema_version",
+    "exported_at",
+    "app_version",
+    "stores"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "backup_schema_version": {
+      "const": "1.0.0"
+    },
+    "exported_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "app_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "stores": {
+      "type": "object",
+      "required": [
+        "jobs",
+        "revisions",
+        "requirements",
+        "wants",
+        "overrides",
+        "fact_logs",
+        "batches",
+        "scripts",
+        "gate_results",
+        "sends",
+        "conversations",
+        "messages",
+        "node_inferences",
+        "capability_standards",
+        "project_evidence",
+        "calibration_logs",
+        "agent_tasks",
+        "evaluation_runs",
+        "settings",
+        "quota_ledger"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "jobs": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "revisions": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "requirements": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "wants": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "overrides": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "fact_logs": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "batches": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "scripts": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "gate_results": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "sends": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "conversations": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "messages": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "node_inferences": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "capability_standards": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "project_evidence": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "calibration_logs": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "agent_tasks": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "evaluation_runs": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "settings": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "quota_ledger": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/contracts/jd-intake.schema.json",
+  "title": "JD Intake v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "jobs"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "jobs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "source",
+          "source_job_id",
+          "company",
+          "title",
+          "jd",
+          "collected_at",
+          "adapter_version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "source": {
+            "const": "boss"
+          },
+          "source_job_id": {
+            "type": "string",
+            "minLength": 1,
+            "description": "仅采集边界短暂使用，禁止公开导出"
+          },
+          "company": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "jd": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_url": {
+            "type": "string"
+          },
+          "collected_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "adapter_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "requirements": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          },
+          "wants": {
+            "type": "array",
+            "items": {
+              "type": "object"
+            }
+          }
+        }
+      }
+    }
+  }
+}

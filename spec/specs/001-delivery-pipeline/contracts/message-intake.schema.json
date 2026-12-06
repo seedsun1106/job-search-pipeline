@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/contracts/message-intake.schema.json",
+  "title": "Message Intake v1",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "messages"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "conversation_key",
+          "direction",
+          "sent_at",
+          "text",
+          "adapter_version"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "conversation_key": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_message_id": {
+            "type": "string",
+            "description": "仅采集边界去重，禁止公开导出"
+          },
+          "direction": {
+            "enum": [
+              "them",
+              "me"
+            ]
+          },
+          "sent_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "text": {
+            "type": "string"
+          },
+          "adapter_version": {
+            "type": "string",
+            "minLength": 1
+          },
+          "job_hint": {
+            "type": "string",
+            "description": "无法确认时进入待处理队列"
+          }
+        }
+      }
+    }
+  }
+}
