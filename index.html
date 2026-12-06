@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>求职流水线 · 原型演示</title>
+<meta http-equiv="refresh" content="0; url=prototype/%E6%8A%95%E9%80%92%E6%B5%81%E6%B0%B4%E7%BA%BF.html">
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    font: 15px/1.7 -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #f6f7f9; color: #1a1d21;
+  }
+  .card {
+    max-width: 480px; padding: 32px 36px; background: #fff; border-radius: 12px;
+    box-shadow: 0 1px 2px rgba(0,0,0,.06), 0 8px 24px rgba(0,0,0,.06); text-align: center;
+  }
+  h1 { margin: 0 0 8px; font-size: 19px; letter-spacing: .3px; }
+  p { margin: 0 0 20px; color: #5b6470; font-size: 14px; }
+  a.btn {
+    display: inline-block; padding: 10px 22px; border-radius: 8px;
+    background: #1a1d21; color: #fff; text-decoration: none; font-size: 14px;
+  }
+  a.btn:hover { opacity: .88; }
+  .tip { margin-top: 18px; font-size: 12.5px; color: #8b93a1; line-height: 1.6; }
+  @media (prefers-color-scheme: dark) {
+    body { background: #131417; color: #e8eaed; }
+    .card { background: #1c1e22; box-shadow: 0 1px 2px rgba(0,0,0,.4); }
+    p { color: #9aa3af; } a.btn { background: #e8eaed; color: #131417; }
+  }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>求职流水线 · 原型 v20</h1>
+  <p>正在打开演示…若未自动跳转，点下面的按钮。</p>
+  <a class="btn" href="prototype/%E6%8A%95%E9%80%92%E6%B5%81%E6%B0%B4%E7%BA%BF.html">进入原型</a>
+  <div class="tip">
+    纯前端单文件，数据存在浏览器 localStorage，刷新不丢。<br>
+    原型里的岗位数据为演示数据，不含真实采集。
+  </div>
+</div>
+<script>
+  location.replace("prototype/%E6%8A%95%E9%80%92%E6%B5%81%E6%B0%B4%E7%BA%BF.html");
+</script>
+</body>
+</html>
