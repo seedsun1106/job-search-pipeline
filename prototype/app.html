@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>投递流水线 · 原型 v22</title>
+<title>投递流水线 · 原型 v28</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 :root{
@@ -502,6 +502,58 @@ select.evin{padding:0 4px}
 @media (max-width:1240px){.pgrid{grid-template-columns:minmax(0,1fr)}}
 .prog{height:6px;border-radius:3px;background:#eceef1;overflow:hidden}
 .prog>i{display:block;height:100%;background:var(--acc);transition:width .25s}
+
+/* ---------- v28 · 新手指引页 ---------- */
+.obh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center;margin-top:16px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:var(--r)}
+.obh h3{font-size:14.5px;font-weight:650;letter-spacing:.2px}
+.obh p{font-size:12px;color:var(--sub);margin-top:6px;line-height:1.8;max-width:620px}
+.obbtns{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.ob3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.ob3 .c{padding:11px 13px;border:1px solid var(--line);border-radius:9px}
+.ob3 .c b{display:block;font-size:11.5px;font-weight:700;margin-bottom:5px}
+.ob3 .c span{font-size:11.5px;color:var(--sub);line-height:1.75}
+.ob3 .c.r{background:var(--green-bg);border-color:#c9e9d6}
+.ob3 .c.r b{color:var(--green)}
+.ob3 .c.y{background:var(--amber-bg);border-color:#f3ddb0}
+.ob3 .c.y b{color:var(--amber)}
+.ob3 .c.z{background:#f7f8fa;border-color:var(--line)}
+.ob3 .c.z b{color:var(--sub)}
+.ob2{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:14px;margin-top:14px;align-items:start}
+.obcard{padding:15px 16px 16px}
+.obct{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.obct b{font-size:13px;font-weight:650}
+.obct span{font-size:11px;color:var(--sub2)}
+.todo3 .r{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line2)}
+.todo3 .r:last-child{border-bottom:0}
+.todo3 .n{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:#f1f2f5;color:var(--sub);font-size:11.5px;font-weight:650;margin-top:1px}
+.todo3 .r.ok .n{background:var(--green);color:#fff}
+.todo3 .rt{font-size:12.5px;font-weight:650}
+.todo3 .rd{font-size:11.5px;color:var(--sub);line-height:1.7;margin-top:3px}
+.todo3 .rs{font-size:11px;color:var(--sub2);margin-top:5px;font-variant-numeric:tabular-nums}
+.todo3 .r.ok .rs{color:var(--green)}
+.obfoot{margin-top:12px;padding-top:11px;border-top:1px dashed var(--line);display:flex;align-items:center;gap:9px;font-size:11.5px;color:var(--sub2)}
+.obfoot span{flex:1;line-height:1.7}
+.obdone{padding:22px 4px;text-align:center;font-size:12px;color:var(--sub);line-height:1.9}
+.dst{border:1px solid var(--line);border-radius:8px;margin-top:7px;overflow:hidden}
+.dst .hd{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:9px;align-items:center;padding:9px 11px;cursor:pointer}
+.dst .hd:hover{background:#fbfcfd}
+.dst.open .hd{background:#f7faff}
+.dst .no{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:#f1f2f5;color:var(--sub);font-size:10.5px;font-weight:650}
+.dst.open .no{background:var(--acc);color:#fff}
+.dst .bt{font-size:12.5px;font-weight:650}
+.dst .bs{font-size:11px;color:var(--sub2);margin-top:1px}
+.dst .go{font-size:11px;color:var(--sub2)}
+.dst.open .go{color:var(--acc)}
+.dst .bd{display:none;padding:2px 11px 12px 44px;font-size:11.5px;color:var(--sub);line-height:1.8}
+.dst.open .bd{display:block}
+.dst .bd em{font-style:normal;color:var(--sub2);display:inline-block;min-width:60px;vertical-align:top}
+.dst .bd>div{margin-top:3px}
+.nbar{margin-top:14px;display:flex;align-items:center;gap:10px;padding:9px 11px 9px 13px;background:var(--acc-bg);border:1px solid #cfe0f5;border-radius:8px;font-size:12px;color:#2b4a6f}
+.nbar>b{font-size:10.5px;font-weight:700;color:var(--acc);letter-spacing:.4px;white-space:nowrap}
+.nbar>span{flex:1;line-height:1.6;min-width:0}
+.nbarx{border:0;background:none;color:#8fa6c2;font-size:15px;line-height:1;padding:0 2px;cursor:pointer}
+.nbarx:hover{color:var(--acc)}
+@media (max-width:1100px){.ob2{grid-template-columns:minmax(0,1fr)}.ob3{grid-template-columns:minmax(0,1fr)}.obh{grid-template-columns:minmax(0,1fr)}.obbtns{justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -509,7 +561,7 @@ select.evin{padding:0 4px}
 <aside>
   <div class="brand">
     <h1>投递流水线</h1>
-    <p>原型 v22 · 演示数据</p>
+    <p>原型 v28 · 演示数据</p>
   </div>
   <nav id="nav"></nav>
   <div class="asfoot">
@@ -531,6 +583,9 @@ select.evin{padding:0 4px}
 var $=function(s){return document.querySelector(s)};
 var E=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
 var D=window.PROTO,M=D.meta,JOBS=D.jobs,SCR=D.scripts;
+/* 版本号单点：导出文件、诊断包、备份里的 app 字段都读它。
+   之前 5 处各写一遍「原型 v22」，界面已到 v27 它还是 v22——同一个数写死好几处就会这样。 */
+var APP_VER="原型 v28";
 var SEND_BATCH=6;   /* 单批发上限：防被平台判成营销号；与「每日额度 50」是两件事 */
 var NO_TH=5;        /* 同一个不投原因满几次才升成判定依据。弹层文案与规则页都读它，不许各写一个数 */
 var CAL_N=20;       /* 校准档位要几条「要过简历」的岗才敢动——拍的，写在这让人能改 */
@@ -582,6 +637,13 @@ if(!S.capRun)S.capRun=null;              /* 重判预演：{at,before,after,diff
 if(!S.capSnap)S.capSnap={};              /* 已落账结论：job_id → {v,at,why} */
 if(!S.capNudge)S.capNudge={};            /* 够条件提示喊过没有：aid → 1，只喊一次 */
 if(S.capAuto===undefined)S.capAuto=false;/* 收录后是否自动落账：默认不，只自动预演 */
+/* v28 · 新手指引页：三件事做完了可以收起；每页的「下一步」条可以单独关掉，关掉要能恢复 */
+if(!S.onbx)S.onbx={};                    /* 已关掉的下一步条：view → 1 */
+if(S.onbHide===undefined)S.onbHide=false;
+/* 只用于决定「第一次打开落在哪」：点过「我熟悉了，直接开始」就不再拦。
+   它不是完成标记——三件的勾永远现算，删了档案勾就自动灭。 */
+if(S.onbSeen===undefined)S.onbSeen=false;
+if(S.proto===undefined)S.proto=1;        /* 1 = 原型态（顶部写明哪些是演的）；0 = 产品态（换成产品介绍） */
 if(!S.schLog)S.schLog=[];                /* 定时台账：排了 → 发了/取消/改时间/错过 */
 if(S.schNotify===undefined)S.schNotify=0;/* 系统通知：0 没问过 / 1 开 / 2 关 */
 if(!S.diag)S.diag=null;                  /* agent 诊断回贴的结果 */
@@ -600,7 +662,10 @@ if(!S.revlog)S.revlog=[];                /* 复盘条目：at/job/cat/stage/why/
 Object.keys(S.stg||{}).forEach(function(k){
  if(S.infman[k]===undefined)S.infman[k]={node:+S.stg[k],at:"v14 迁移",from:""};
 });
-JOBS.forEach(function(j){if(j.confirmed&&S.confirm[j.id]===undefined)S.confirm[j.id]=true});
+/* 种子数据里的「已确认」不是你点的：单独记一笔，新手指引第三件要把它排掉。
+   软件里刚装好时这里一条都没有，那边不需要这套标记。 */
+if(!S.confSeed)S.confSeed={};
+JOBS.forEach(function(j){if(j.confirmed&&S.confirm[j.id]===undefined){S.confirm[j.id]=true;S.confSeed[j.id]=1}});
 /* 不投原因的演示种子：原型里没人真点过「不投」，不种这一批，规则页那张表就是十几行 0。
    界面上标了「演示种子」；软件里这里只记你点过的。*/
 if(!S.rejSeed&&!Object.keys(S.reject||{}).length){
@@ -613,7 +678,7 @@ if(!S.rejSeed&&!Object.keys(S.reject||{}).length){
  S.rejSeed=1;
 }
 function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
-var U={fmK:"all",fmOpen:{},view:"confirm",errTab:"gap",errQty:30,_audited:false,sel:null,tab:"todo",q:"",step:1,qty:10,holdOpen:{},diffOpen:{},issQty:40,dview:"job",onlyOver:false,mlogAll:false,fuPick:null,fuOffOpen:false,wDraft:null,abFam:"ai",abTab:"prof",rsStep:0,rsCand:null,abOpen:{},bulk:false,bsel:{},bf:{},pkIn:"",pkRes:null,evalRes:null};
+var U={fmK:"all",fmOpen:{},view:"confirm",errTab:"gap",errQty:30,_audited:false,sel:null,tab:"todo",q:"",step:1,qty:10,holdOpen:{},diffOpen:{},issQty:40,dview:"job",onlyOver:false,mlogAll:false,fuPick:null,fuOffOpen:false,wDraft:null,abFam:"ai",abTab:"prof",rsStep:0,rsCand:null,abOpen:{},bulk:false,bsel:{},bf:{},pkIn:"",pkRes:null,evalRes:null,demoStep:0};
 
 function toast(t){var el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(el._t);el._t=setTimeout(function(){el.classList.remove("on")},2100)}
 /* 页面内二次确认。不用原生 confirm：headless 里它会把主线程挂住（不是返回 false），
@@ -717,7 +782,7 @@ function stampStr(){
  return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes());
 }
 function envMeta(schema,extra){
- var m={schema:schema,app:"投递流水线 · 原型 v22",exported_at:new Date().toISOString(),
+ var m={schema:schema,app:("投递流水线 · "+APP_VER),exported_at:new Date().toISOString(),
   data_schema:(D.meta||{}).schema||"",ua:navigator.userAgent,viewport:innerWidth+"x"+innerHeight,tolerance:tolOf()};
  if(extra)Object.keys(extra).forEach(function(k){m[k]=extra[k]});
  return m;
@@ -745,7 +810,7 @@ function plainSet(g){
  var L=errOf(g);
  var x=[];
  x.push(g==="sys"?"【缺陷单】":"【需求池】");
- x.push("时间："+new Date().toLocaleString("zh-CN")+"　原型 v22　浏览器："+navigator.userAgent.split(") ")[0]+")");
+ x.push("时间："+new Date().toLocaleString("zh-CN")+"　"+APP_VER+"　浏览器："+navigator.userAgent.split(") ")[0]+")");
  x.push("共 "+L.length+" 条");
  x.push("");
  var i=0;
@@ -808,7 +873,7 @@ function errPlain(){
  var L=errLive();
  var x=[];
  x.push("【投递流水线 · 错误集】");
- x.push("时间："+new Date().toLocaleString("zh-CN")+"　原型 v22");
+ x.push("时间："+new Date().toLocaleString("zh-CN")+"　"+APP_VER);
  x.push("浏览器："+navigator.userAgent.split(") ")[0]+")");
  x.push("共 "+L.length+" 条：JD 事实 "+errOf("jd").length+" · 系统与数据 "+errOf("sys").length+" · 口径与需求 "+errOf("spec").length);
  x.push("");
@@ -871,6 +936,9 @@ function pickErrType(t){
 /* ---------- 选择器 ---------- */
 function isSent(j){return j.status==="sent"||!!S.sent[j.id]}
 function isConf(j){return !!S.confirm[j.id]}
+/* 确认记录的写入口：只有走这里才算「你点的」。种子标记不清掉，演示数据就会算成你的进度。 */
+function confSet(id){S.confirm[id]=true;if(S.confSeed)delete S.confSeed[id]}
+function confDel(id){delete S.confirm[id];if(S.confSeed)delete S.confSeed[id]}
 function decisionOf(j){var v=S.verdict[j.id];if(v!==undefined)return v;if(j.nojudge)return "待定";return j.verdict||"待定"}
 /* ---------- 要求点：模型判定 / 你的改判 ---------- */
 function reqKey(j,r){return j.id+"#"+r.rid}
@@ -1168,7 +1236,7 @@ function trapLbl(k){return {title:"标题与正文不符",salary:"薪资口径�
 /* 改动闸门引用的断言数：跟着 scripts/smoke.py 的实际用例数走，改断言时同步这一行 */
 /* 断言条数：每加一条冒烟断言就要同步这里，闸门拿它当「改动要跑多少条」的尺子。
    数值对不上不会报错，只会让闸门报一个假的数——所以冒烟里有一条专门校验它（T56）。 */
-var ASSERT_N=235;
+var ASSERT_N=255;
 
 /* 四档只量「这一段里你的角色有多深」，不量「你有多少年」——年数由证据条数表达（同一项跨几个项目），
    不单开第五档：4 档 × 12 项 × N 个项目已经是几十个决策，再细就没人填。
@@ -1745,10 +1813,28 @@ var FMAP=[
  i:"动作 + 后果说明",r:"说清能不能撤销；不可撤销的要说没有自动备份",o:"确认层"},
 {id:"IS-08",v:"issues",n:"回归基线与评测集",k:"soft",fr:"FR-33",
  p:"原型没有",s:"固定输入集 + set_version；改规则后跑一遍看一致率",
- i:"评测集",r:"没有基线就说不出「改好了」",o:"一致率"}
+ i:"评测集",r:"没有基线就说不出「改好了」",o:"一致率"},
+
+/* ── 新手指引（v28） ────────────────────────────────────────── */
+{id:"ON-01",v:"onboard",n:"第一次用 · 照这三件做",k:"real",fr:"FR-72",
+ p:"三件逐条打勾，勾的状态现算：档案建没建 / 勾了几组词 / 已确认几条",s:"同；勾不许写死，做完自动收起",
+ i:"档案状态 + 关键词 + 你自己点的确认数（演示预置不算）",r:"做完才打勾，没做完也允许用（只是按内置样本算）",o:"进度 3 件"},
+{id:"ON-02",v:"onboard",n:"演示脚本 · 七步",k:"real",fr:"FR-72",
+ p:"每步四段：看什么 / 真还是演 / 点哪里 / 变了什么",s:"同；每步的「真还是演」必须跟当时实现一致",
+ i:"—",r:"这段标错比不写更糟：读者会拿它当可信度依据",o:"走查清单"},
+{id:"ON-03",v:"onboard",n:"每页顶部的下一步条",k:"real",fr:"FR-73",
+ p:"按各页真实状态算一句话 + 一个跳转按钮，可单页关掉、可全部恢复",s:"同",
+ i:"各页状态",r:"文案里的数要现算；拿不到判断就不显示，不编套话",o:"提示条"},
+{id:"ON-04",v:"onboard",n:"新手指引顶部的真假说明",k:"soft",fr:"FR-72",
+ p:"原型态写「哪些是算的、哪些是演的」；产品态换成产品介绍",s:"软件里必须重写成产品介绍：删掉「哪些是演的」那段，换成第一次使用该做什么",
+ i:"—",r:"原型说的「演的」到了软件里应当变成真的，这段文案要重做",o:"说明段"},
+
+{id:"ON-05",v:"onboard",n:"界面上的版本号",k:"real",fr:"FR-66",
+ p:"导出文件 / 诊断包 / 备份里的 app 字段都读 APP_VER 一个常量",s:"换成构建号，别在界面写死",
+ i:"—",r:"同一个版本号写死 5 处，界面到 v27 它还写着 v22",o:"版本串"}
 ];
 /* 视图名与档位文案 */
-var FV=[["profile","我的档案"],["intake","JD 采集"],["start","开始"],["confirm","确认台"],["hold","待定池"],
+var FV=[["onboard","新手指引"],["profile","我的档案"],["intake","JD 采集"],["start","开始"],["confirm","确认台"],["hold","待定池"],
  ["review","审核台"],["progress","有推进"],["follow","消息记录"],["retro","复盘"],["ability","我的能力"],
  ["rules","规则与偏好"],["issues","问题与错误"]];
 var FMK={
@@ -1773,6 +1859,7 @@ function fmOf(v,k){
 }
 
 var NAV=[
+ {k:"onboard",ic:"引",t:"新手指引",sec:"准备",n:function(){var o=onbStat();return o.all?"":"<span class='n warn'>还差 "+(3-o.done)+" 件</span>"}},
  {k:"profile",ic:"档",t:"我的档案",sec:"准备",n:function(){return pvBadge()}},
  {k:"intake",ic:"采",t:"JD 采集",sec:"",n:function(){return ikBadge()}},
  {k:"start",ic:"1",t:"开始",sec:"流水线",n:function(){return ""}},
@@ -1800,6 +1887,7 @@ function renderNav(){
  $("#nav").innerHTML=h;
 }
 var TOP={
+ onboard:["新手指引","第一次用：按左边三件做，做完这三件就跑完一轮。要给人演示：按右边七步走，一步一屏。哪步是真的、哪步是演的，两条路都标着。"],
  profile:["我的档案","判定和话术都从这份档案出发。简历拆成项目 × 能力 × 档位，一条条你点头的才算数。"],
  intake:["JD 采集","先登录 BOSS，再按关键词采。采完拿去匹配，达标的才进确认台——采集本身不判。",],
  start:["开始","本批从筛选到发送的一整轮。只有三个地方要你点头。"],
@@ -1817,11 +1905,245 @@ function renderTop(){
  var t=TOP[U.view]||["",""];
  var extra="";
  if(U.view==="confirm")extra="<span class='pill b'>建议投 "+M.v_tou+" · 已确认 "+confList().length+" · 待确认 "+toConfirm().length+"</span>";
- if(U.view==="review")extra="<span class='pill a'>"+SCR.filter(function(s){return !s.pass}).length+" 条需人工改</span>";
+ if(U.view==="review"){var rn=revStat().need;if(rn)extra="<span class='pill a'>"+rn+" 条需人工改</span>";}
  if(U.view==="issues")extra="<span class='pill r'>"+D.issues.length+" 条待补</span><span class='pill a'>"+errNew().length+" 条错误未看</span>";
  $("#topbar").innerHTML="<h2>"+t[0]+"</h2><div class='lede'>"+t[1]+"</div>"+extra;
 }
 
+
+/* ================= v28 · 新手指引（导航第 0 项） =================
+   两个受众共用一页：没做过的人看左边三件，要给人演示的人看右边七步。
+   三件的勾、七步的文案、每页的「下一步」条，全部读同一套现算状态——不许写死，
+   否则会出现「说做完了但数据是空的」这种自相矛盾。 */
+var OB_REAL=[
+ ["真的","判定规则、覆盖率、能力档位、硬缺条、复盘漏斗——都是代码算的。改一个输入，数就跟着变。","r"],
+ ["演的","JD 采集、简历拆解、话术生成、发送——返回本地样本，一个请求都不发。","y"],
+ ["不做的","不自动投递、不站内回复、不批量确认投。这三条是产品边界，不是没做完。","z"]
+];
+/* 产品态（S.proto=0）这一块要重写：没有「演的」那一格，换成你能改什么。
+   软件里照这版做，别把「返回本地样本」这种话带到产品里。 */
+var OB_PROD=[
+ ["怎么算","判定、覆盖率、能力档位、硬缺条，都由你的档案和你点过的记录算出来，不猜。","r"],
+ ["你能改","阈值、判定口径、话术都摆在界面上，改完立刻按新口径重算。","y"],
+ ["不做的","不自动投递、不站内回复、不批量确认投。这三条是产品边界。","z"]
+];
+var ONB3=[
+ {n:1,k:"prof",t:"建一份档案",d:"贴简历或上传文件，拆成「项目 × 能力 × 档位」。没点头的不算数。",
+  go:"profile",act:"去建档案",a2:"看一眼档案"},
+ {n:2,k:"ik",t:"采一批岗",d:"先确认自己登了 BOSS，再按关键词采一批。采是采，判是判，两步分开。",
+  go:"intake",act:"去采一批",a2:"再采一批"},
+ {n:3,k:"conf",t:"先点三条",d:"确认台点「投 / 待定 / 不投」。Agent 的建议只是建议，没点的不进下一道。",
+  go:"confirm",act:"去确认台",a2:"继续点"}
+];
+var DEMO7=[
+ {n:1,t:"建档案",s:"贴简历，拆成能力档位",go:"profile",
+  see:"「我的档案」上下两栏：左边贴或上传简历，右边是拆出来的项目和逐条能力档位。",
+  real:"拆解返回的是内置样本（演的）；你逐条改档、留原话是真的，存在本机。",
+  click:"点「用内置模板试试」→「拆一遍」→ 挑两条点「没对上」。",
+  out:"档案建没建、能力档位、后面所有判定都跟着变。"},
+ {n:2,t:"采一批",s:"登录自证，按关键词采",go:"intake",
+  see:"登录闸门 → 五组关键词 → 采集五列：公司 / 岗位 / 来源 / 关键词 / 命中。",
+  real:"登录是你自己确认的；采集过程是演的（读本机样本）；「本批命中」是按关键词现算的。",
+  click:"勾 2–3 组关键词 → 点「开始采」→ 看命中列从 0 变成数。",
+  out:"本轮命中条数、进批次的岗数。"},
+ {n:3,t:"看判定",s:"覆盖率、档位、硬缺",go:"confirm",tab:"todo",
+  see:"确认台顶部漏斗（采集 → 来源不全 → 准入 → 已投 → 可操作），下面每条岗挂覆盖率与硬缺。",
+  real:"判定是本地规则算的：规则真、数据演。改一条能力档位，这条岗的结论立刻变。",
+  click:"切「待确认」→ 展开一条岗 → 看「硬缺 · 该补」那个红框。",
+  out:"每条岗的投 / 待定 / 不投建议。"},
+ {n:4,t:"点三条",s:"投 / 待定 / 不投",go:"confirm",
+  see:"每条岗三个按钮；右上「改判记录」记你每一次改判和原因。",
+  real:"你的点击真落盘，刷新还在。不投里有 14 条带「演示种子」标记，那是预置的，不是你的。",
+  click:"点三条「投」→ 回顶部看「已确认」加了 3。",
+  out:"已确认条数、审核台队列、复盘的分母。"},
+ {n:5,t:"改话术",s:"逐条过，不点不发",go:"review",
+  see:"审核台逐条：左边原文证据，右边话术正文；顶部标了几条「需人工改」。",
+  real:"话术是模板拼的（演的），但你改的每个字是真的，会留版本记录。",
+  click:"改一句话 → 退出去再进来，看还在不在、有没有「已改」标记。",
+  out:"已改条数、改写偏好样本——满 20 条才升成规则。"},
+ {n:6,t:"发送",s:"不真发，只标已发",go:"follow",
+  see:"消息记录按岗聚合：到点的、置顶的、错过 12 小时的分开排。",
+  real:"这台原型不会真发。不碰平台输入框是产品边界，不是没做完。",
+  click:"点一条「该发」→ 看它进排期 → 标记已发。",
+  out:"已发条数、跟进排期、错过的记录。"},
+ {n:7,t:"复盘",s:"批次之间比",go:"retro",
+  see:"两个批次横向比：投了多少、回了多少、哪一类岗回得多。",
+  real:"这里的数全部来自前六步你的点击，没有一条是另写的。",
+  click:"对比两个批次，看漏斗在哪一段掉的。",
+  out:"下一批怎么调：关键词、判定门槛、话术类型。"}
+];
+function onbStat(){
+ var p=!!profReady(),kn=ikCollect().length;
+ /* 第三件只认你自己点的确认。种子里那 30 条是演示数据，算进来就会出现
+    「你还没建档案，却已经点过三条」这种自相矛盾的进度。 */
+ var mine=confList().filter(function(j){return !(S.confSeed&&S.confSeed[j.id])});
+ var cn=mine.length,seedN=confList().length-cn;
+ return {prof:p,ik:kn>0,ikN:kn,conf:cn>=3,confN:cn,seedN:seedN,
+  done:(p?1:0)+(kn>0?1:0)+(cn>=3?1:0),all:p&&kn>0&&cn>=3};
+}
+function onbTxt(k,o){
+ if(k==="prof")return o.prof?(profTpl()?"现在已建 · 来源是内置模板，项目还是占位":"现在已建 · 来源是你自己的简历"):"现在还没有档案";
+ if(k==="ik")return o.ik?("现在勾了 "+o.ikN+" 组关键词，采过一轮"):"现在还没采";
+ if(k==="conf"){
+  if(o.confN)return "现在你点了 "+o.confN+" 条"+(o.confN>=3?"，够了":"，还差 "+(3-o.confN)+" 条");
+  return o.seedN?("现在还没点——台上那 "+o.seedN+" 条是演示预置的，不算你的"):"现在还没点";
+ }
+ return "";
+}
+/* 演示脚本第 n 步 → 跳到那一步对应的页面，并把 tab / 选中态摆到该看的位置 */
+function demoGo(n){
+ var s=null;DEMO7.forEach(function(x){if(x.n===n)s=x});
+ if(!s){U.view="onboard";render();return}
+ U.demoStep=n;U.view=s.go;
+ if(s.tab)U.tab=s.tab;
+ if(s.go==="confirm")U.sel=null;
+ render();
+ toast("第 "+n+" 步 · "+s.t+"："+s.s);
+}
+/* 每页顶上那条「下一步」。三条规矩（PRD FR-73）：
+   ① 数全部现算，不读那 30 条演示样张；
+   ② 没档案时，除档案页外全站只指一件事——去建档案。否则这些页会拿内置样本
+      算出来的「还有 63 条要点」冒充你的进度，这正是「一打开像是我自己的结果」的根；
+   ③ 拿不到判断就返回 null，不拿页面说明冒充下一步（规则页、功能地图本来就没有下一步）。 */
+function nbOf(v){
+ var o=onbStat(),todo=toConfirm().length,c=confList().length;
+ if(v==="func")return null;
+ if(!o.prof){
+  if(v==="profile")return {t:"先把简历贴进来或上传文件，拆一遍，再逐条点头。没档案时，后面所有判定都按内置样本算。"};
+  if(v==="intake")return {t:"还没建档案。采回来的岗也判不了，先去建一份。",go:"profile",act:"去建档案"};
+  return {t:"还没建档案。这一页的数都是按内置样本算的，不是你的岗。",go:"profile",act:"去建档案"};
+ }
+ if(v==="profile"){
+  if(profTpl())return {t:"档案来自内置模板，项目是占位。可以接着走流程，但真投之前要换成自己的。",go:"intake",act:"继续去采集"};
+  return {t:"档案已建。下一步采一批岗——采集不判，判定在确认台。",go:"intake",act:"去 JD 采集"};
+ }
+ if(v==="intake"){
+  if(!o.ik)return {t:"一组关键词都没勾。先勾几组，再点「开始采」。"};
+  var r=(S.ik||{}).run;
+  if(r&&r.stage==="done")return {t:"本轮采完了。去确认台看判定——硬缺红条是「该补」，不是拦你的闸。",go:"confirm",act:"去确认台"};
+  return {t:"点「开始采」。采完看「本批命中」这一列，命中的才进批次。"};
+ }
+ if(v==="start"){
+  if(todo)return {t:"本批还有 "+todo+" 条要你点头。没点头的岗不会出现在审核台。",go:"confirm",act:"进确认台"};
+  if(c)return {t:"本批都点完了，去审核台把话术逐条过。",go:"review",act:"去审核台"};
+  return {t:"这一批还没有可操作的岗，先去采一批。",go:"intake",act:"去 JD 采集"};
+ }
+ if(v==="confirm"){
+  if(todo)return {t:"还有 "+todo+" 条没点。判不准的直接「待定」，不用勉强——主动放弃的不计分母。"};
+  if(c)return {t:"本批点完了。去审核台改话术，改完才发。",go:"review",act:"去审核台"};
+  return {t:"没有可操作的岗。先去采一批。",go:"intake",act:"去 JD 采集"};
+ }
+ if(v==="hold"){
+  var hn=holdList().length;
+  if(!hn)return null;
+  return {t:"待定 "+hn+" 条不用逐条处理：来源补齐后它会自己回确认台。",go:"issues",act:"看采集缺口"};
+ }
+ if(v==="review"){
+  if(!c)return {t:"还没有确认要投的岗。确认过的才会排到这里，先去确认台点头。",go:"confirm",act:"去确认台"};
+  var rv=revStat();
+  if(rv.need)return {t:"还有 "+rv.need+" 条话术标着「需人工改」。改完去消息记录发。",go:"follow",act:"去消息记录"};
+  return {t:"话术都过了。去消息记录，按排期一条一条发。",go:"follow",act:"去消息记录"};
+ }
+ if(v==="progress"){
+  var pn=progressList().length;
+  if(!pn)return null;
+  return {t:"有 "+pn+" 条推进。下一步在消息记录按对方的回话钟点排跟进。",go:"follow",act:"去消息记录"};
+ }
+ if(v==="follow"){
+  var d=schDueN();
+  if(!d)return null;
+  return {t:"有 "+d+" 条到点该发了。按排好的顺序发，一条一条来，别连着刷。"};
+ }
+ if(v==="retro")return {t:"复盘是批次之间比，别单看一个岗。看完就去开下一批。",go:"start",act:"回本批"};
+ if(v==="ability"){
+  var cd=capCand().length;
+  if(cd)return {t:"有 "+cd+" 项能力够格收录为事实。收录后所有岗都按「有」算。",go:"ability",act:"去补齐清单",tab:"gap"};
+  var none=capMineRows().filter(function(x){return x.lv==="none"}).length;
+  if(!none)return null;
+  return {t:"还有 "+none+" 项没定档位。补的时候先补想去岗位缺得最多的那几项，别按字母序。",go:"ability",act:"去补齐清单",tab:"gap"};
+ }
+ if(v==="issues"){
+  var g=D.issues.length,e=errNew().length;
+  if(!g&&!e)return null;
+  if(g)return {t:"采集缺口 "+g+" 条、未看错误 "+e+" 条。缺来源要去采集页再采一批才能补上。",go:"intake",act:"再采一批"};
+  return {t:"有 "+e+" 条判错还没看。看完要么改判、要么收进错误集当样本，判定不会自己变。"};
+ }
+ if(v==="rules")return null;
+ return null;
+}
+function nextBar(v){
+ if(v==="onboard")return "";
+ if(S.onbx&&S.onbx[v])return "";
+ var o=nbOf(v);if(!o)return "";
+ var h="<div class='nbar'><b>下一步</b><span>"+E(o.t)+"</span>";
+ if(o.go)h+="<button class='btn sm pri' data-go='"+o.go+"'"+(o.tab?" data-tab='"+o.tab+"'":"")+">"+E(o.act)+"</button>";
+ h+="<button class='nbarx' data-onbx='"+v+"' title='这一页不再提示'>×</button></div>";
+ return h;
+}
+function vOnboard(){
+ var o=onbStat(),h="";
+ h+="<div class='obh'><div>";
+ h+="<h3>"+(S.proto===0?"欢迎使用投递流水线":"先花两分钟，看清这是什么")+"</h3>";
+ h+="<p>"+(S.proto===0
+   ?"第一次用先做左边三件。做完这三件，你就跑完了一轮；之后每页顶上那条「下一步」会接着告诉你点什么。"
+   :"这是可以点的原型，不是跑起来的软件。左边给第一次用的人，右边给要演示的人；两条路都标了哪步是真的、哪步是演的。")+"</p>";
+ h+="</div><div class='obbtns'>";
+ h+="<button class='btn pri' data-onbgo='1'>从第 1 步开始</button>";
+ h+="<button class='btn' data-act='onbSeen'>我熟悉了，直接开始</button>";
+ h+="<button class='btn' data-go='func'>功能地图</button>";
+ h+="</div></div>";
+ h+="<div class='ob3'>";
+ (S.proto===0?OB_PROD:OB_REAL).forEach(function(x){h+="<div class='c "+x[2]+"'><b>"+x[0]+"</b><span>"+x[1]+"</span></div>"});
+ h+="</div>";
+
+ h+="<div class='ob2'>";
+ /* 左：第一次用三件 */
+ h+="<div class='card obcard'>";
+ h+="<div class='obct'><b>第一次用 · 照这三件做</b><span>三件做完，这一块自动收起</span></div>";
+ if(S.onbHide){
+  h+="<div class='obdone'>三件都做完了。<br><button class='btn sm' data-act='onbShow'>再看一遍</button></div>";
+ }else{
+  h+="<div class='todo3'>";
+  ONB3.forEach(function(x){
+   var ok=!!o[x.k];
+   h+="<div class='r"+(ok?" ok":"")+"'>";
+   h+="<div class='n'>"+(ok?"✓":x.n)+"</div>";
+   h+="<div><div class='rt'>"+x.t+"</div><div class='rd'>"+x.d+"</div><div class='rs'>"+onbTxt(x.k,o)+"</div></div>";
+   h+="<div><button class='btn sm"+(ok?"":" pri")+"' data-go='"+x.go+"'>"+(ok?x.a2:x.act)+"</button></div>";
+   h+="</div>";
+  });
+  h+="</div>";
+  if(o.all)h+="<div class='obfoot'><span>三件都做完了。之后每页顶上那条「下一步」会接着告诉你点什么。</span><button class='btn sm' data-act='onbHide'>收起</button></div>";
+  else h+="<div class='obfoot'><span>还剩 "+(3-o.done)+" 件。没做完也能用，只是判定会按内置样本算。</span></div>";
+ }
+ h+="</div>";
+ /* 右：演示脚本七步 */
+ h+="<div class='card obcard'>";
+ h+="<div class='obct'><b>演示脚本 · 七步</b><span>要给人演示时按顺序走，十分钟看完整个产品</span></div>";
+ DEMO7.forEach(function(s){
+  var open=U.demoStep===s.n;
+  h+="<div class='dst"+(open?" open":"")+"'>";
+  h+="<div class='hd' data-demostep='"+s.n+"'><div class='no'>"+s.n+"</div><div><div class='bt'>"+s.t+"</div><div class='bs'>"+s.s+"</div></div><div class='go'>"+(open?"收起":"展开")+"</div></div>";
+  if(open){
+   h+="<div class='bd'>";
+   h+="<div><em>看什么</em>"+s.see+"</div>";
+   h+="<div><em>真还是演</em>"+s.real+"</div>";
+   h+="<div><em>点哪里</em>"+s.click+"</div>";
+   h+="<div><em>变了什么</em>"+s.out+"</div>";
+   h+="<div style='margin-top:10px'><button class='btn sm pri' data-onbgo='"+s.n+"'>按这步打开</button></div>";
+   h+="</div>";
+  }
+  h+="</div>";
+ });
+ h+="</div>";
+ h+="</div>";
+
+ h+="<div class='sec'><div class='sech'><b>这套东西怎么转</b><span>一句话：机器干重复活，人只在三处点头</span></div>";
+ h+="<div class='flowline'><b>筛岗</b>（机器读 JD、按你的档案判）→ <em>确认</em>（你点头①）→ <b>写话术</b>（机器按证据拼）→ <em>审核发送</em>（你点头②）→ <b>跟进</b>（机器按回话钟点排期）→ <em>复盘</em>（你点头③：定下一批怎么调）</div></div>";
+ var nb=Object.keys(S.onbx||{}).length;
+ if(nb)h+="<div class='sec' style='font-size:11.5px;color:var(--sub2)'>你已经关掉了 "+nb+" 个页面的「下一步」提示。<button class='btn sm' data-act='onbReset' style='margin-left:6px'>全部恢复</button></div>";
+ return h;
+}
 
 /* ================= v22 · 我的档案（前置页 01） ================= */
 var PROF_TPL=[
@@ -2903,16 +3225,27 @@ function vHold(){
 }
 
 /* ---------- 视图：审核台 ---------- */
+/* 审核台审的是「已确认要投」的岗，不是那 30 条固定样张。
+   初始种子里两者刚好都是 30 条，所以看不出来；再多确认几条，顶部统计就开始说谎。 */
+function revScr(){
+ var ids={};confList().forEach(function(j){ids[j.id]=1});
+ return SCR.filter(function(s){return ids[s.job]});
+}
+function revStat(){
+ var a=revScr();
+ return {n:a.length,pass:a.filter(function(s){return s.pass}).length,need:a.filter(function(s){return !s.pass}).length};
+}
 function vReview(){
  var list=confList();
+ var RS=revScr(),rs=revStat();
  var withScr=list.filter(function(j){return scrOf[j.id]});
  var noScr=list.filter(function(j){return !scrOf[j.id]});
  var h="";
  h+="<div class='gate'>";
  h+="<div class='seg'><b>"+list.length+"</b><span>条已确认要投</span></div><span class='arw'>→</span>";
  h+="<div class='seg'><b>"+withScr.length+"</b><span>条话术已生成</span></div><span class='arw'>·</span>";
- h+="<div class='seg'><b style='color:var(--green)'>"+SCR.filter(function(s){return s.pass}).length+"</b><span>过闸门</span></div><span class='arw'>·</span>";
- h+="<div class='seg'><b style='color:var(--red)'>"+SCR.filter(function(s){return !s.pass}).length+"</b><span>需人工改</span></div>";
+ h+="<div class='seg'><b style='color:var(--green)'>"+rs.pass+"</b><span>过闸门</span></div><span class='arw'>·</span>";
+ h+="<div class='seg'><b style='color:var(--red)'>"+rs.need+"</b><span>需人工改</span></div>";
  h+="<div class='tip'>"+(noScr.length?"<b style='color:var(--amber)'>"+noScr.length+" 条已确认但话术没生成</b>，生成后才会出现在下面。":"这些岗都已经你点头确认过，才进到这里。")+"</div>";
  h+="<button class='btn' data-go='confirm'>回确认台（"+toConfirm().length+" 条待确认）</button>";
  h+="</div>";
@@ -2930,10 +3263,10 @@ function vReview(){
  h+="</select>";
  h+="</div>";
 
- var total = U.qty? Math.min(U.qty,SCR.length) : SCR.length;
+ var total = U.qty? Math.min(U.qty,RS.length) : RS.length;
  h+="<div class='rv'><div class='rvmain'>";
  if(U.step===1){
-  if(!SCR.length){
+  if(!RS.length){
    h+="<div class='card' style='padding:26px 20px;text-align:center'>";
    h+="<div style='font-size:13.5px;font-weight:600'>还没有话术可审</div>";
    h+="<div class='note' style='margin-top:7px;line-height:1.8'>话术只给「确认要投」的岗生成。现在确认了 <b>"+list.length+"</b> 条，生成了 <b>"+withScr.length+"</b> 条。";
@@ -2942,13 +3275,13 @@ function vReview(){
    h+="<div style='margin-top:13px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap'>";
    h+="<button class='btn pri' data-go='confirm'>回确认台确认要投</button><button class='btn' data-go='start'>回本批概览</button></div></div>";
   }
-  SCR.slice(0,total).forEach(function(s,i){h+=sampleCard(s,i)});
-  if(total<SCR.length)h+="<div class='note' style='text-align:center;padding:12px'>只显示了前 "+total+" 条，共 "+SCR.length+" 条。上面选「全部」看完整。</div>";
+  RS.slice(0,total).forEach(function(s,i){h+=sampleCard(s,i)});
+  if(total<RS.length)h+="<div class='note' style='text-align:center;padding:12px'>只显示了前 "+total+" 条，共 "+RS.length+" 条。上面选「全部」看完整。</div>";
   h+="<div style='display:flex;gap:8px;margin-top:14px'><button class='btn' data-step='2'>看校准 →</button><button class='btn pri' data-step='3'>去批量扫</button></div>";
  } else if(U.step===2){
   h+="<div class='card' style='padding:14px'><div class='dlbl'>这一步在做什么</div>";
   h+="<div class='note'>逐条看你改过的地方，判定这是「通用缺陷」还是「你的偏好」。三条判据按顺序走：<br>① 模板里每条都有 → 通用缺陷，改 prompt；② 同一意图跨 ≥2 个岗位域 → 倾向通用；③ 集中在单域、且以新增为主 → 域偏好，进规则库。</div></div>";
-  var edited=SCR.filter(function(s){return s.edit});
+  var edited=RS.filter(function(s){return s.edit});
   h+="<div class='sec'><div class='sech'><b>你改过的 "+(edited.length)+" 条</b><span>意图是我按规则猜的，可以点改判</span></div><div class='card'>";
   edited.forEach(function(s){
    var j=byId[s.job];
@@ -2966,7 +3299,7 @@ function vReview(){
  } else {
   h+="<div class='note' style='margin-bottom:10px'>密排只看开头两句，快速判断这批像不像同一个人写的。点一行展开全文。发出的顺序按这里的编号。</div>";
   h+="<div class='dense'>";
-  SCR.slice(0,total).forEach(function(s,i){
+  RS.slice(0,total).forEach(function(s,i){
    var j=byId[s.job],open=U.diffOpen[s.id];
    var body=s.edit||s.text;
    var sents=body.split(/(?<=。)/).filter(Boolean);
@@ -2995,11 +3328,11 @@ function vReview(){
  h+="<div class='sidecard'><h4>本批统计</h4>";
  h+="<div class='kv'><span>已确认要投</span><b>"+list.length+"</b></div>";
  h+="<div class='kv'><span>话术已生成</span><b>"+withScr.length+"</b></div>";
- h+="<div class='kv'><span>过闸门</span><b style='color:var(--green)'>"+SCR.filter(function(s){return s.pass}).length+"</b></div>";
- h+="<div class='kv'><span>需人工改</span><b style='color:var(--red)'>"+SCR.filter(function(s){return !s.pass}).length+"</b></div>";
+ h+="<div class='kv'><span>过闸门</span><b style='color:var(--green)'>"+rs.pass+"</b></div>";
+ h+="<div class='kv'><span>需人工改</span><b style='color:var(--red)'>"+rs.need+"</b></div>";
  h+="<div class='kv'><span>已发出</span><b>"+Object.keys(S.sent).length+"</b></div>";
  h+="<div class='note' style='margin-top:8px'>今日可发额度 50，已用 "+(14+Object.keys(S.sent).length)+"。</div>";
- h+="<div class='note' style='margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)'>样张条数按你选的渲染：选「全部」就是全部 30 条，不会只给 10 条。真实实现这里要虚拟滚动。</div></div>";
+ h+="<div class='note' style='margin-top:6px;padding-top:8px;border-top:1px dashed var(--line)'>样张条数按你选的渲染：选「全部」就是全部 "+RS.length+" 条，不会只给 10 条。真实实现这里要虚拟滚动。</div></div>";
 
  h+="<div class='sidecard'><h4>闸门 8 道</h4><div class='note'>长度 · 可溯源 · 引 JD 原话 · 项目数 · 雷同 · 无套话 · 不编效果 · 数字有出处</div></div>";
  h+="</div></div>";
@@ -5590,7 +5923,7 @@ function closeModal(){$("#mask").classList.remove("on");$("#modal").classList.re
 function openWarnGate(id){
  var j=byId[id],st=reqStat(j),ws=wantStat(j);
  var over=ws.miss.length>tolOf(),gateN=st.missGate.length;
- if(!gateN&&!over){S.confirm[id]=true;S.verdict[id]="投";save();render();return}
+ if(!gateN&&!over){confSet(id);S.verdict[id]="投";save();render();return}
  var ttl=[];
  if(gateN)ttl.push("门槛差 "+gateN+" 项");
  if(over)ttl.push("底线缺 "+ws.miss.length+" 条");
@@ -5692,7 +6025,7 @@ function bkExport(){
  var d=new Date(),pad=function(x){return ("0"+x).slice(-2)};
  var stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes());
  dlFile("投递流水线-备份-"+stamp+".json",JSON.stringify({
-  schema:"tl-backup/1",app:"投递流水线 · 原型 v22",exported_at:d.toISOString(),
+  schema:"tl-backup/1",app:("投递流水线 · "+APP_VER),exported_at:d.toISOString(),
   state:S},null,2));
  toast("已导出全部状态（"+stateSize()+" KB）");
 }
@@ -5803,7 +6136,7 @@ function exportFacts(kind){
  var stamp=d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes());
  var cnt=function(k){return fl.filter(function(x){return x.kind===k}).length};
  if(kind==="json"){
-  var meta={schema:"jd-factlog/1",exported_at:d.toISOString(),app:"投递流水线 · 原型 v22",
+  var meta={schema:"jd-factlog/1",exported_at:d.toISOString(),app:("投递流水线 · "+APP_VER),
    tolerance:tolOf(),tolerance_label:tolLabel(),
    wants:WANTS.map(function(w){return {id:w.id,text:w.t,hard:!!w.hard,why:w.why}}),
    counts:{total:fl.length,ability:cnt("ability"),want:cnt("want"),hard:cnt("hard"),def:cnt("def")}};
@@ -5833,9 +6166,18 @@ function openBulk(){
 
 /* ---------- 事件 ---------- */
 document.addEventListener("click",function(e){
- var t=e.target.closest("[data-errt],[data-errg],[data-errtab],[data-errign],[data-errdel],[data-go],[data-tab],[data-sel],[data-conf],[data-hold],[data-no],[data-step],[data-open],[data-edit],[data-send],[data-fsel],[data-toggle],[data-act],[data-retry],[data-opt],[data-scope],[data-do],[data-close],[data-intent],[data-req],[data-reqclear],[data-reqhard],[data-want],[data-wantclear],[data-dview],[data-tol],[data-whard],[data-wdel],[data-wadd],[data-abfam],[data-abtab],[data-gapmute],[data-fmk],[data-fmopen],[data-mx],[data-lv],[data-abe],[data-rsgo],[data-rsforce],[data-rsok],[data-rsup],[data-rscut],[data-rsdel],[data-rsdone],[data-rsback],[data-std],[data-bsel],[data-bfp],[data-pstg],[data-prov],[data-rt],[data-infoff],[data-famset],[data-act],[data-close]");
+ var t=e.target.closest("[data-errt],[data-errg],[data-errtab],[data-errign],[data-errdel],[data-go],[data-tab],[data-sel],[data-conf],[data-hold],[data-no],[data-step],[data-open],[data-edit],[data-send],[data-fsel],[data-toggle],[data-act],[data-retry],[data-opt],[data-scope],[data-do],[data-close],[data-intent],[data-req],[data-reqclear],[data-reqhard],[data-want],[data-wantclear],[data-dview],[data-tol],[data-whard],[data-wdel],[data-wadd],[data-abfam],[data-abtab],[data-gapmute],[data-fmk],[data-fmopen],[data-mx],[data-lv],[data-abe],[data-rsgo],[data-rsforce],[data-rsok],[data-rsup],[data-rscut],[data-rsdel],[data-rsdone],[data-rsback],[data-std],[data-bsel],[data-bfp],[data-pstg],[data-prov],[data-rt],[data-infoff],[data-famset],[data-act],[data-close],[data-onbgo],[data-demostep],[data-onbx]");
  if(!t)return;
  var d=t.dataset;
+
+ /* v28 · 新手指引页 */
+ if(d.onbgo){demoGo(+d.onbgo);return}
+ if(d.demostep){var _ds=+d.demostep;U.demoStep=(U.demoStep===_ds?0:_ds);render();return}
+ if(d.onbx){if(!S.onbx)S.onbx={};S.onbx[d.onbx]=1;save();toast("这一页的提示关掉了。想恢复：「新手指引」页 → 全部恢复");render();return}
+ if(d.act==="onbSeen"){S.onbSeen=true;save();U.view="confirm";render();toast("收起引导了，直接进确认台。左侧「新手指引」随时能回来");return}
+ if(d.act==="onbHide"){S.onbHide=true;save();render();return}
+ if(d.act==="onbShow"){S.onbHide=false;save();render();return}
+ if(d.act==="onbReset"){S.onbx={};save();toast("所有页面的「下一步」提示都恢复了");render();return}
 
  if(d.abe){openAbEdit(d.abe);return}
  if(d.act==="abNew"){openAbEdit(null);return}
@@ -6102,8 +6444,8 @@ document.addEventListener("click",function(e){
   var ids=Object.keys(U.bsel||{});
   if(!ids.length){toast("还没选");return}
   ids.forEach(function(id){
-   if(d.act==="bulkHold"){S.verdict[id]="待定";delete S.confirm[id]}
-   else{S.verdict[id]="不投";S.reject[id]={r:"bulk",scope:"bulk",at:nowStr()};delete S.confirm[id]}
+   if(d.act==="bulkHold"){S.verdict[id]="待定";confDel(id)}
+   else{S.verdict[id]="不投";S.reject[id]={r:"bulk",scope:"bulk",at:nowStr()};confDel(id)}
   });
   save();U.bsel={};
   toast("已"+(d.bulkHold?"移入待定":"标记不投")+" "+ids.length+" 条（可逐条撤回）");
@@ -6327,17 +6669,17 @@ document.addEventListener("click",function(e){
  }
  if(d.conf){
   var id=d.conf;
-  if(isConf(id)){delete S.confirm[id];save();toast("已取消确认");render();return}
+  if(isConf(id)){confDel(id);save();toast("已取消确认");render();return}
   var jc=byId[id],stc=reqStat(jc),wsc=wantStat(jc);
   var ovc=wsc.miss.length>tolOf();
   if(S.warn!==false&&(stc.missGate.length||ovc)){openWarnGate(id);return}
-  S.confirm[id]=true;S.verdict[id]="投";save();
+  confSet(id);S.verdict[id]="投";save();
   if(ovc)toast("已确认。底线缺 "+wsc.miss.length+" 条，你关了提醒，记着这事");
   else if(wsc.miss.length)toast("已确认。底线缺 "+wsc.miss.length+" 条，在容忍范围内（"+tolLabel()+"）");
   else toast(scrOf[id]?"已确认，话术已有，在审核台等你":"已确认，这条会进生成队列");
   render();return;
  }
- if(d.hold){var j1=byId[d.hold];S.verdict[j1.id]="待定";delete S.confirm[j1.id];save();toast("已放待定池，按采集日归堆");render();return}
+ if(d.hold){var j1=byId[d.hold];S.verdict[j1.id]="待定";confDel(j1.id);save();toast("已放待定池，按采集日归堆");render();return}
  if(d.no){openNo(d.no,"confirm");return}
  if(d.retry){
   var k2=d.retry;var n2=(S.attempts[k2]||byId[k2].attempts||0)+1;S.attempts[k2]=n2;save();
@@ -6785,7 +7127,7 @@ document.addEventListener("click",function(e){
    var r=U.pick||"custom";
    var custom=$("#customWhy")?$("#customWhy").value.trim():"";
    S.reject[jid]={r:r,custom:custom,scope:U.scope,at:nowStr()};
-   S.verdict[jid]="不投";delete S.confirm[jid];
+   S.verdict[jid]="不投";confDel(jid);
    if(U.scope==="domain"){
     var dm=byId[jid].domain;
     JOBS.forEach(function(x){if(x.ok&&x.domain===dm&&!isSent(x))S.verdict[x.id]="不投"});
@@ -6801,11 +7143,11 @@ document.addEventListener("click",function(e){
   if(act==="forceConfirm"){
    var fid=d.job,ck=$("#noWarnChk");
    if(ck&&ck.checked)S.warn=false;
-   S.confirm[fid]=true;S.verdict[fid]="投";save();closeModal();render();
+   confSet(fid);S.verdict[fid]="投";save();closeModal();render();
    toast(S.warn===false?"已确认，以后不再弹这个提醒":"已确认，进生成队列");return;
   }
   if(act==="bulk"){
-   var n4=0;toConfirm().forEach(function(j){S.confirm[j.id]=true;n4++});
+   var n4=0;toConfirm().forEach(function(j){confSet(j.id);n4++});
    save();closeModal();render();toast("已确认 "+n4+" 条，进生成队列");return;
   }
   if(act==="wipeErr"){
@@ -6954,7 +7296,8 @@ function render(){
  pinSweep();
  renderNav();renderTop();
  var h="";
- if(U.view==="profile")h=vProfile();
+ if(U.view==="onboard")h=vOnboard();
+ else if(U.view==="profile")h=vProfile();
  else if(U.view==="intake")h=vIntake();
  else if(U.view==="start")h=vStart();
  else if(U.view==="confirm")h=vConfirm();
@@ -6967,13 +7310,16 @@ function render(){
  else if(U.view==="rules")h=vRules();
  else if(U.view==="issues")h=vIssues();
  else if(U.view==="func")h=vFunc();
- $("#view").innerHTML=h;
+ $("#view").innerHTML=nextBar(U.view)+h;
  window.scrollTo(0,0);
 }
 // 从 hash 恢复视图： #review?step=3&qty=0  #confirm?modal=no&job=p0001  #confirm?tab=conf
 var hp=(location.hash||"").split("?");
 var hk=hp[0].replace("#","");
 if(NAV.some(function(v){return v.k===hk}))U.view=hk;
+/* v28.1：还没档案、也没点过「直接开始」→ 落在新手指引。
+   以前默认停在确认台：63 条待确认全是内置样本算的，第一次打开会当成自己的结果。 */
+if(!hk&&!profReady()&&!S.onbSeen)U.view="onboard";
 var qs={};
 (hp[1]||"").split("&").forEach(function(kv){
  var i=kv.indexOf("=");if(i<0)return;
@@ -6982,6 +7328,8 @@ var qs={};
 if(qs.step)U.step=+qs.step;
 if(qs.qty!==undefined)U.qty=+qs.qty;
 if(qs.tab)U.tab=qs.tab;
+if(qs.demo)U.demoStep=+qs.demo;        /* #onboard?demo=5 打开第 5 步的说明 */
+if(qs.prod!==undefined)S.proto=0;      /* #onboard?prod=1 预览产品态文案（去掉「这是原型」那段） */
 if(qs.sel)U.sel=qs.sel;
 if(qs.tol!==undefined)S.tol=+qs.tol;
 if(qs.fsel)U.fSel=qs.fsel;
@@ -7109,7 +7457,9 @@ window.__V6={S:S,U:U,save:save,render:render,FAMS:FAMS,STD:STD,fuOn:fuOn,fuMode:
  profExtractMock:profExtractMock,projLive:projLive,projMeta:projMeta,
  renderRs:renderRs,rejStat:rejStat,NO_TH:NO_TH,SEND_BATCH:SEND_BATCH,CAL_N:CAL_N,issGapStat:issGapStat,FMAP:FMAP,FMK:FMK,fmCnt:fmCnt,fmOf:fmOf,vFunc:vFunc,ASSERT_N:ASSERT_N,ikGoal:ikGoal,ikGen:ikGen,ikList:ikList,ikCollect:ikCollect,ikExcl:ikExcl,ikHit:ikHit,ikAdd:ikAdd,
  ikCount:ikCount,ikTot:ikTot,ikHitRows:ikHitRows,ikMatchRows:ikMatchRows,ikMatchStat:ikMatchStat,
- intStart:intStart,intTick:intTick,intStop:intStop,PROF_TPL:PROF_TPL,PROF_PROMPT:PROF_PROMPT};
+ intStart:intStart,intTick:intTick,intStop:intStop,PROF_TPL:PROF_TPL,PROF_PROMPT:PROF_PROMPT,
+ vOnboard:vOnboard,onbStat:onbStat,onbTxt:onbTxt,nextBar:nextBar,nbOf:nbOf,demoGo:demoGo,revScr:revScr,revStat:revStat,
+ DEMO7:DEMO7,ONB3:ONB3,APP_VER:APP_VER};
 setTimeout(function(){schedTick(false)},700);
 setInterval(function(){schedTick(false)},20000);
 })();

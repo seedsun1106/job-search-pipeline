@@ -31,9 +31,9 @@ function R(v){U.view=v;V.render()}
 
 /* ---------- T1 十个视图渲染 ---------- */
 safe("T1",function(){
-  var views=["profile","intake","start","confirm","hold","review","progress","follow","retro","ability","rules","issues"],bad=[];
+  var views=["onboard","profile","intake","start","confirm","hold","review","progress","follow","retro","ability","rules","issues"],bad=[];
   views.forEach(function(v){try{R(v)}catch(e){bad.push(v+":"+e.message)}});
-  log(bad.length===0,"T1 十二个视图渲染无异常",bad.length?bad.join(" / "):"12/12");
+  log(bad.length===0,"T1 十三个视图渲染无异常",bad.length?bad.join(" / "):"13/13");
 });
 
 /* ---------- T2 消息记录：自动台与行内按钮 ---------- */
@@ -850,7 +850,7 @@ safe("T56",function(){
   var bad=V.FMAP.filter(function(x){return !x.n||!x.p||!x.s||!x.fr||!x.i||!x.r||!x.o});
   log(bad.length===0,"T56d 每个功能都写了原型/软件/输入/口径/输出",
       bad.length?bad.map(function(x){return x.id}).join(","):"0 条缺");
-  var known=["profile","intake","start","confirm","hold","review","progress","follow","retro","ability","rules","issues"];
+  var known=["onboard","profile","intake","start","confirm","hold","review","progress","follow","retro","ability","rules","issues","func"];
   var unk=V.FMAP.filter(function(x){return known.indexOf(x.v)<0}).map(function(x){return x.id});
   log(unk.length===0,"T56e 每一条都挂在真实存在的视图上",unk.join(",")||"");
   var ids=V.FMAP.map(function(x){return x.id});
@@ -1020,6 +1020,130 @@ safe("T66",function(){
   log(/同一个集合，两种切法|同一个集合/.test(t),"T66e 写清是同一集合的两种切法","");
   var p2=V.gapPlan("ai");
   log(/合计 \d+ 项/.test(t)||p2.gen.length===0,"T66f 顶部说明带拆分合计", "");
+});
+
+/* ---------- T67 新手指引：勾和文案都得是现算的 ---------- */
+safe("T67",function(){
+  /* 这一页最容易出的毛病是「写死」：三件的勾、下一步条的文案、版本号。
+     勾写死就变成「说做完了，但数据是空的」；版本号写死就变成「界面到 v27 它还写 v22」。 */
+  var bakProf=S.prof,bakHide=S.onbHide,bakX=S.onbx,bakConf=S.confirm,bakVer=S.verdict,bakSeen=S.onbSeen;
+  S.onbHide=false;S.onbx={};
+
+  R("onboard");
+  var t=(q("#view")||{}).textContent||"";
+  log(/第一次用/.test(t)&&/演示脚本/.test(t)&&/真还是演|演的/.test(t),"T67a 新手指引两栏都在，且标了真假", "");
+
+  var o1=V.onbStat(),n1=qa(".todo3 .r.ok").length;
+  log(n1===o1.done,"T67b 三个勾的数量 = 现算出来的完成件数",n1+" 勾 vs "+o1.done+" 件");
+
+  var wasReady=!!(bakProf&&bakProf.ready);
+  S.prof={ready:!wasReady,src:"file",txt:"",name:"smoke",at:"12-11 10:00"};
+  V.render();
+  var o2=V.onbStat(),n2=qa(".todo3 .r.ok").length;
+  log(n2===o2.done&&n2!==n1,"T67c 改档案状态，勾跟着变（不是写死的）",n1+" → "+n2);
+  S.prof=bakProf;
+
+  var bad=[];
+  V.DEMO7.forEach(function(s){
+    try{
+      V.demoGo(s.n);
+      var bt=(q("#view")||{}).textContent||"";
+      if(U.view!==s.go)bad.push(s.n+"→"+U.view);
+      else if(bt.replace(/\s/g,"").length<80)bad.push(s.n+":空页");
+    }catch(e){bad.push(s.n+":"+e.message)}
+  });
+  log(bad.length===0,"T67d 七步都能跳到对应页面且不空白",bad.join(" / ")||"7/7");
+
+  U.demoStep=3;R("onboard");
+  var t3=q("#view").textContent;
+  log(/真还是演/.test(t3)&&/点哪里/.test(t3)&&/变了什么/.test(t3),"T67e 展开一步能看到「真还是演 / 点哪里 / 变了什么」","");
+
+  /* 先摆成「档案已建」的状态：这时才该有流程类提示条 */
+  S.prof={ready:true,src:"file",txt:"smoke",name:"smoke",at:"12-11 10:00"};
+  var pages=["profile","intake","start","confirm","hold","review","progress","follow","retro","ability","rules","issues","func"];
+  var miss=[],extra=[];
+  S.onbx={};pages.forEach(function(v){
+    R(v);
+    var has=!!q(".nbar"),want=!!V.nbOf(v);
+    if(want&&!has)miss.push(v);
+    if(!want&&has)extra.push(v);
+  });
+  log(miss.length===0,"T67f 有判断的页都有「下一步」条",miss.join(",")||"都齐");
+  log(extra.length===0,"T67f2 没判断的页不许硬凑一条（不拿页面说明冒充下一步）",extra.join(",")||"没有多余");
+
+  R("confirm");
+  var x=q(".nbar .nbarx");if(x)x.click();
+  R("confirm");
+  log(!q(".nbar"),"T67g 关掉之后这一页不再出现提示条","");
+
+  U.view="onboard";V.render();
+  var rs=q("[data-act='onbReset']");if(rs)rs.click();
+  R("confirm");
+  log(!!q(".nbar"),"T67h 新手指引「全部恢复」能把它找回来","");
+
+  S.onbx={};
+  S.prof={ready:false,txt:"",name:"",src:"file",at:""};R("profile");
+  var tb0=(q(".nbar span")||{}).textContent||"";
+  S.prof={ready:true,txt:"",name:"",src:"file",at:""};R("profile");
+  var tb1=(q(".nbar span")||{}).textContent||"";
+  log(/简历/.test(tb0)&&/采集/.test(tb1)&&tb0!==tb1,"T67i 我的档案页的下一步文案跟着档案状态变",tb0.slice(0,8)+" → "+tb1.slice(0,8));
+
+  var mv=String(V.APP_VER||"").match(/v\d+/);
+  log(!!mv&&(q(".brand p")||{}).textContent.indexOf(mv[0])>=0,"T67j 品牌区的版本号和 APP_VER 是同一个",V.APP_VER);
+
+  /* —— 前置判断：没档案时全站只指一件事 —— */
+  S.onbx={};S.prof={ready:false,txt:"",name:"",src:"file",at:""};
+  var leak=[];
+  ["start","confirm","hold","review","progress"].forEach(function(v){
+    R(v);var b=q(".nbar");
+    if(!b){leak.push(v+":没条");return}
+    var tb=b.textContent||"";
+    if(/\d/.test(tb))leak.push(v+":报数「"+tb.slice(0,18)+"」");
+    if(!b.querySelector("[data-go='profile']"))leak.push(v+":没指去建档案");
+  });
+  log(leak.length===0,"T67k 没档案时五页都只指「去建档案」，不报内置样本的数",leak.join(" / ")||"5/5");
+
+  /* —— 审核台的数只算已确认的岗 —— */
+  S.prof={ready:true,src:"file",txt:"smoke",name:"smoke",at:"12-11 10:00"};
+  S.confirm={};S.verdict={};S.onbx={};
+  var rv=V.revStat();
+  log(rv.need===0&&rv.n===0,"T67l 一条没确认时，审核台的「需人工改」是 0（不读那 30 条样张）",rv.need+" 条 / "+rv.n+" 条样张");
+  R("review");
+  var rb=(q(".nbar")||{}).textContent||"";
+  log(/还没有确认/.test(rb)&&/确认台/.test(rb),"T67l2 审核台空队列的下一步是「去确认台」，不是「去发」",rb.slice(0,16));
+
+  /* —— 空池子没有下一步 —— */
+  Object.keys(V.byId).forEach(function(id){S.verdict[id]="投"});
+  R("hold");
+  log(!q(".nbar")&&V.nbOf("hold")===null,"T67m 待定池是空的时候没有「下一步」条",q(".nbar")?"还有条":"空池无条");
+
+  /* —— 本来就没有下一步的页 —— */
+  R("rules");var r1=!!q(".nbar");R("func");var r2=!!q(".nbar");
+  log(!r1&&!r2,"T67n 规则页 / 功能地图没有「下一步」条",r1+" / "+r2);
+
+  /* —— 新手指引的出口 —— */
+  S.onbSeen=false;S.onbx={};U.view="onboard";V.render();
+  var ob=q("[data-act='onbSeen']");
+  log(!!ob,"T67o 新手指引有「我熟悉了，直接开始」的出口","");
+  if(ob)ob.click();
+  log(U.view==="confirm"&&S.onbSeen===true,"T67o2 点它落在确认台，并记住不用再引导","");
+
+  /* —— 名字 —— */
+  S.onbSeen=bakSeen;V.render();
+  var nt=(q("#nav")||{}).textContent||"";
+  log(/新手指引/.test(nt)&&!/上手/.test(nt),"T67p 导航第 0 项叫「新手指引」，旧名不残留",nt.slice(0,12));
+
+  /* —— 演示预置的确认不算你的进度 —— */
+  var jid=null;Object.keys(V.byId).some(function(id){var j=V.byId[id];if(j.ok&&j.status!=="sent"&&!S.sent[id]){jid=id;return true}});
+  var hadSeed=!!(jid&&S.confSeed&&S.confSeed[jid]);
+  if(jid){S.verdict[jid]="投";S.confirm[jid]=true;if(S.confSeed)delete S.confSeed[jid];}
+  var cnBefore=V.onbStat().confN;
+  if(jid)S.confSeed[jid]=1;
+  var cnAfter=V.onbStat().confN;
+  if(jid&&!hadSeed&&S.confSeed)delete S.confSeed[jid];
+  log(cnBefore-cnAfter===1,"T67q 标成演示预置的确认不算进「你自己点了 N 条」",cnBefore+" → "+cnAfter);
+
+  S.confirm=bakConf;S.verdict=bakVer;S.onbx=bakX;S.onbHide=bakHide;S.prof=bakProf;V.render();
 });
 
 /* ---------- T58 冒烟条数与闸门里的数一致 ---------- */
